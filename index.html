@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
+<title>STD 1 · UNIT 6 · Lesson 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Scheherazade+New:wght@400;700&family=Manjari:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--primary:#2E7D32;--secondary:#4CAF50;--accent:#FFC107;--blue:#2196F3;--text-color:#263238;--shadow:0 8px 20px rgba(0,0,0,.15);--radius:20px}
+*{box-sizing:border-box;user-select:none;-webkit-user-select:none;margin:0;padding:0}
+body{background:linear-gradient(180deg,#A5D6A7 0%,#C8E6C9 50%,#FFFFFF 60%);min-height:100vh;overflow-x:hidden;color:var(--text-color);direction:rtl;font-family:'Manjari','Segoe UI',Tahoma,sans-serif}
+.ar{font-family:'Traditional Arabic','Scheherazade New','Amiri','Manjari',serif;font-weight:700}
+.ml{font-family:'Manjari',sans-serif;font-weight:700}
+#app{position:relative;z-index:1;max-width:1050px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;padding:15px}
+header{background:rgba(255,255,255,.97);padding:12px 20px;border-radius:var(--radius);box-shadow:var(--shadow);display:flex;justify-content:space-between;align-items:center;margin-bottom:15px;flex-wrap:wrap;gap:10px}
+.logo-area{display:flex;align-items:center;gap:10px;cursor:pointer}
+.logo-area h1{font-size:1.3rem;color:var(--primary);font-weight:800}
+.logo-area .sub{font-size:.8rem;color:#0277BD}
+.logo-area span{font-size:.8rem;background:var(--accent);color:#333;padding:3px 10px;border-radius:12px;font-weight:bold}
+.stats-bar{display:flex;align-items:center;gap:15px;background:#FFF9C4;padding:8px 16px;border-radius:30px;border:2px solid #FBC02D;font-weight:bold;font-size:1.05rem}
+.stat-item{display:flex;align-items:center;gap:5px}
+.controls{display:flex;gap:8px}
+.icon-btn{background:#FFF;border:2px solid #E0E0E0;width:40px;height:40px;border-radius:50%;display:flex;justify-content:center;align-items:center;font-size:1.1rem;cursor:pointer;box-shadow:0 3px 6px rgba(0,0,0,.1)}
+.icon-btn:hover{transform:scale(1.1)}
+.progress-container{width:100%;background:rgba(255,255,255,.6);height:10px;border-radius:10px;overflow:hidden;margin-bottom:15px;box-shadow:inset 0 2px 4px rgba(0,0,0,.1)}
+.progress-bar{height:100%;width:0%;background:linear-gradient(90deg,#4CAF50,#8BC34A);transition:width .4s ease}
+.screen{display:none;flex-direction:column;align-items:center;width:100%;flex:1;animation:fadeIn .3s ease-in-out}
+.screen.active{display:flex}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.home-card{background:rgba(255,255,255,.95);border-radius:25px;padding:26px 20px;text-align:center;box-shadow:var(--shadow);width:100%;max-width:760px;margin:auto;border:4px solid #FFF}
+.lesson-badge{display:inline-block;background:#E8F5E9;color:var(--primary);padding:4px 16px;border-radius:16px;font-weight:bold;margin-bottom:10px;font-size:1rem}
+.main-title{color:#1B5E20;font-size:2rem;margin-bottom:6px}
+.sub-title{color:#E65100;font-size:1.15rem;margin-bottom:8px}
+.author-tag{background:#E1F5FE;color:#0277BD;display:inline-block;padding:4px 16px;border-radius:20px;font-size:.95rem;margin-bottom:16px;font-weight:bold}
+.lesson-tabs{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:20px}
+.lesson-tab{border:3px solid #A5D6A7;background:#F1F8E9;border-radius:18px;padding:8px 16px;cursor:pointer;display:flex;flex-direction:column;align-items:center;min-width:150px;transition:all .2s}
+.lesson-tab .n{font-size:.8rem;color:#558B2F;font-family:'Manjari',sans-serif;font-weight:700}
+.lesson-tab .t{font-size:1.35rem;color:#1B5E20}
+.lesson-tab.active{background:linear-gradient(135deg,#66BB6A,#2E7D32);border-color:#1B5E20;transform:translateY(-3px);box-shadow:0 6px 14px rgba(46,125,50,.35)}
+.lesson-tab.active .n,.lesson-tab.active .t{color:#fff}
+.menu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;width:100%}
+.btn-menu{padding:16px 18px;border:none;border-radius:20px;font-size:1.1rem;font-weight:bold;color:white;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 6px 0 rgba(0,0,0,.2);text-shadow:1px 1px 2px rgba(0,0,0,.3);transition:all .2s;font-family:'Manjari','Segoe UI',sans-serif}
+.btn-menu:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(0,0,0,.2)}
+.b1{background:linear-gradient(135deg,#FF5722,#F4511E)}.b2{background:linear-gradient(135deg,#4CAF50,#43A047)}
+.b3{background:linear-gradient(135deg,#2196F3,#1E88E5)}.b4{background:linear-gradient(135deg,#9C27B0,#8E24AA)}
+.b5{background:linear-gradient(135deg,#009688,#00897B)}.b6{background:linear-gradient(135deg,#FF9800,#FB8C00)}
+.b7{background:linear-gradient(135deg,#795548,#6D4C41)}.b8{background:linear-gradient(135deg,#607D8B,#546E7A)}
+.b9{background:linear-gradient(135deg,#3949AB,#283593)}.b10{background:linear-gradient(135deg,#E91E63,#C2185B)}
+.section-header{width:100%;display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;background:white;padding:12px 20px;border-radius:15px;box-shadow:var(--shadow);flex-wrap:wrap;gap:10px}
+.section-title{font-size:1.3rem;color:var(--primary);display:flex;align-items:center;gap:8px}
+.section-title small{font-size:.9rem;color:#E65100}
+.back-btn{background:linear-gradient(135deg,#607D8B,#546E7A);color:white;border:none;padding:8px 20px;border-radius:20px;font-weight:bold;cursor:pointer}
+.content-box{background:rgba(255,255,255,.97);border-radius:22px;padding:24px;box-shadow:var(--shadow);width:100%;max-width:850px;margin:0 auto 20px;border:3px solid #fff}
+.cards-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:18px;width:100%;padding-bottom:20px}
+.word-card{background:white;border-radius:20px;padding:14px;text-align:center;box-shadow:var(--shadow);border:3px solid #FFF;transition:all .3s;cursor:pointer;display:flex;flex-direction:column;align-items:center}
+.word-card:hover{transform:translateY(-6px);border-color:var(--accent)}
+.word-card.playing{animation:pulseCard .6s infinite alternate;border-color:var(--secondary);background:#F1F8E9}
+@keyframes pulseCard{from{transform:scale(1)}to{transform:scale(1.05)}}
+.card-svg-container{width:100px;height:100px;display:flex;justify-content:center;align-items:center;margin-bottom:8px}
+.card-svg-container svg{width:100%;height:100%}
+.word-arabic{font-size:1.6rem;margin-bottom:6px;color:#1B5E20}
+.word-meaning{font-size:.9rem;color:#555;margin-bottom:8px}
+.replay-btn{background:#E8F5E9;color:#2E7D32;border:none;padding:5px 12px;border-radius:15px;font-size:.85rem;font-weight:bold;cursor:pointer}
+.story-title{font-size:1.35rem;background:linear-gradient(90deg,#81C784,#4CAF50);display:inline-block;padding:8px 30px;border-radius:30px;color:#fff}
+.story-title-wrap{text-align:center;width:100%;margin-bottom:18px}
+.story-para{background:#E8F5E9;border-right:5px solid var(--secondary);padding:14px 18px;border-radius:14px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;transition:background .3s}
+.story-para.reading{background:#FFF59D;border-right-color:#F9A825}
+.story-para .scene{width:74px;height:74px;flex-shrink:0;background:#fff;border-radius:14px;padding:4px;box-shadow:0 2px 6px rgba(0,0,0,.08)}
+.story-para p{font-size:1.35rem;line-height:2.2;flex:1;min-width:220px}
+.poem-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+.poem-line{background:#E3F2FD;border-radius:14px;padding:12px;text-align:center;font-size:1.4rem;cursor:pointer;border:2px solid #BBDEFB;transition:all .2s}
+.poem-line:hover{background:#BBDEFB}.poem-line.reading{background:#FFF59D;border-color:#F9A825}
+.hadith-box{background:#FFF3E0;border:3px dashed #FB8C00;border-radius:18px;padding:16px;text-align:center;font-size:1.5rem;color:#BF360C;line-height:2;margin-top:10px;cursor:pointer}
+.mini-play{background:var(--blue);color:white;border:none;width:42px;height:42px;border-radius:50%;cursor:pointer;font-size:1.1rem;flex-shrink:0}
+.read-all-btn{background:linear-gradient(135deg,#43A047,#2E7D32);color:white;border:none;padding:12px 30px;border-radius:25px;font-size:1.1rem;font-weight:bold;cursor:pointer;box-shadow:0 4px 10px rgba(46,125,50,.4)}
+.letters-strip{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:16px 0 4px}
+.letter-chip{background:#FFF9C4;border:2px solid #FBC02D;border-radius:14px;padding:6px 16px;font-size:1.4rem;cursor:pointer}
+.letter-chip b{color:#D32F2F}
+.activity-block{background:#FFF8E1;border:2px solid #FFE082;border-radius:18px;padding:20px;margin-bottom:22px;width:100%}
+.activity-heading{color:#E65100;font-size:1.25rem;margin-bottom:14px}
+.activity-line{font-size:1.25rem;line-height:2.4;margin-bottom:10px}
+.fillbox{border:2px solid #90A4AE;border-radius:10px;padding:6px 14px;font-size:1.2rem;font-family:'Traditional Arabic','Scheherazade New',serif;font-weight:700;min-width:120px;text-align:center;background:white}
+select.fillbox{cursor:pointer}
+textarea.fillbox{width:100%;min-height:70px;font-size:1.15rem;resize:vertical;direction:rtl;text-align:right;user-select:text;-webkit-user-select:text}
+.check-btn{background:var(--secondary);color:white;border:none;padding:8px 22px;border-radius:20px;font-weight:bold;cursor:pointer;margin-top:8px}
+.result-msg{font-weight:bold;margin-top:8px;font-size:1.05rem}
+.model-answer-wrap{margin-top:14px;text-align:center}
+.model-answer-btn{border:0;border-radius:12px;padding:10px 18px;background:linear-gradient(135deg,#1565C0,#0D47A1);color:#fff;font-weight:700;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.15)}
+.model-answer{display:none;margin-top:10px;padding:14px 16px;border-radius:12px;background:#E3F2FD;border:1px solid #90CAF9;text-align:right}
+.model-answer.show{display:block}
+.model-answer .ar{font-size:1.15rem;line-height:1.9}
+.game-box{background:rgba(255,255,255,.95);border-radius:25px;padding:25px;box-shadow:var(--shadow);width:100%;max-width:750px;margin:0 auto;display:flex;flex-direction:column;align-items:center;border:4px solid #FFF}
+.game-top{width:100%;display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.round-pill{background:#E3F2FD;color:#1565C0;padding:4px 14px;border-radius:14px;font-weight:bold}
+.game-instruction{font-size:1.2rem;color:#37474F;margin-bottom:20px;text-align:center;background:#E8F5E9;padding:8px 20px;border-radius:20px}
+.g1-image-box{width:170px;height:170px;background:#F5F5F5;border-radius:20px;display:flex;justify-content:center;align-items:center;margin-bottom:22px;border:3px solid #E0E0E0;padding:10px}
+.g1-image-box svg{width:100%;height:100%}
+.options-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;width:100%;max-width:480px}
+.option-btn{background:#FFF;border:3px solid #81C784;padding:14px;border-radius:18px;font-size:1.5rem;color:#2E7D32;cursor:pointer;box-shadow:0 4px 0 #4CAF50}
+.option-btn:hover{background:#E8F5E9}
+.option-btn.correct,.seq-item.correct{background:#C8E6C9!important;border-color:#4CAF50!important;color:#2E7D32!important}
+.option-btn.wrong,.seq-item.wrong{background:#FFCDD2!important;border-color:#F44336!important;color:#C62828!important;animation:shake .35s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.match-container{display:flex;justify-content:space-between;width:100%;gap:18px;margin-bottom:18px}
+.match-column{display:flex;flex-direction:column;gap:14px;flex:1}
+.match-item{background:white;border:3px solid #CFD8DC;border-radius:15px;padding:10px;display:flex;align-items:center;justify-content:center;min-height:78px;cursor:pointer}
+.match-item:hover{border-color:var(--blue);background:#E3F2FD}
+.match-item.selected{border-color:var(--accent);background:#FFF8E1}
+.match-item.matched{border-color:var(--secondary);background:#E8F5E9;opacity:.6;pointer-events:none}
+.match-item.wrong{border-color:#F44336;background:#FFCDD2}
+.match-item .svg-thumb{width:56px;height:56px}.match-item .svg-thumb svg{width:100%;height:100%}
+.match-item .text-thumb{font-size:1.5rem}
+.missing-word-display{font-size:2.4rem;color:#1B5E20;background:#E8F5E9;padding:14px 36px;border-radius:20px;margin-bottom:22px;border:2px dashed #4CAF50}
+.letters-options{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+.letter-btn{background:white;border:3px solid #4CAF50;width:66px;height:66px;border-radius:50%;font-size:1.8rem;color:#2E7D32;display:flex;justify-content:center;align-items:center;cursor:pointer;box-shadow:0 5px 0 #2E7D32}
+.letter-btn.correct{background:#C8E6C9}.letter-btn.wrong{background:#FFCDD2;border-color:#F44336}
+.target-pic{width:110px;height:110px;margin-bottom:14px}.target-pic svg{width:100%;height:100%}
+.drop-slots{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap;justify-content:center}
+.letter-slot{width:58px;height:58px;border:3px dashed #B0BEC5;background:#ECEFF1;border-radius:14px;display:flex;justify-content:center;align-items:center;font-size:1.8rem}
+.letter-slot.filled{border-style:solid;border-color:#FFB300;background:#FFF8E1}
+.scrambled-letters{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:8px}
+.tile-btn{width:56px;height:56px;background:#FFE082;border:2px solid #FFB300;border-radius:12px;font-size:1.7rem;color:#E65100;display:flex;justify-content:center;align-items:center;cursor:pointer;box-shadow:0 4px 0 #FFA000}
+.tile-btn:disabled{opacity:.3;cursor:default}
+.undo-btn{background:#ECEFF1;border:2px solid #B0BEC5;border-radius:14px;padding:6px 14px;cursor:pointer;font-weight:bold;margin-top:14px}
+.seq-list{display:flex;flex-direction:column;gap:12px;width:100%;max-width:600px}
+.seq-item{background:#fff;border:3px solid #B39DDB;border-radius:16px;padding:12px 16px;font-size:1.3rem;cursor:pointer;display:flex;align-items:center;gap:12px;box-shadow:0 3px 0 #9575CD}
+.seq-item .num{width:34px;height:34px;border-radius:50%;background:#EDE7F6;color:#5E35B1;display:flex;justify-content:center;align-items:center;font-family:'Manjari',sans-serif;font-weight:700;flex-shrink:0}
+.seq-item.done{opacity:.85;pointer-events:none}
+.sunmoon-word{font-size:3rem;color:#1B5E20;background:#F1F8E9;padding:16px 40px;border-radius:24px;margin-bottom:24px;border:3px solid #AED581;cursor:pointer}
+.sm-btns{display:flex;gap:20px;flex-wrap:wrap;justify-content:center}
+.sm-btn{border:none;border-radius:24px;padding:18px 30px;font-size:1.6rem;cursor:pointer;min-width:170px;box-shadow:0 6px 0 rgba(0,0,0,.2)}
+.sm-moon{background:#66BB6A;color:#fff}.sm-sun{background:#FFD54F;color:#5D4037}
+.sm-btn.wrong{animation:shake .35s;outline:4px solid #F44336}
+.sm-btn.correct{outline:4px solid #1B5E20}
+.join-parts{display:flex;gap:10px;margin-bottom:24px;flex-wrap:wrap;justify-content:center;direction:rtl}
+.join-part{background:#E1F5FE;border:2px solid #4FC3F7;border-radius:12px;width:60px;height:60px;display:flex;justify-content:center;align-items:center;font-size:1.8rem;color:#01579B}
+.join-plus{font-size:1.4rem;color:#90A4AE;align-self:center}
+.quiz-q{background:white;border-radius:16px;padding:16px 20px;margin-bottom:16px;box-shadow:0 3px 10px rgba(0,0,0,.08);border-right:5px solid var(--secondary)}
+.quiz-q .qtext{font-size:1.25rem;margin-bottom:12px}
+.quiz-opts{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.quiz-opt{background:#F5F5F5;border:2px solid #E0E0E0;border-radius:12px;padding:10px;cursor:pointer;text-align:center;font-size:1.15rem}
+.quiz-opt.picked{border-color:var(--blue);background:#E3F2FD}
+.quiz-opt.correct-ans{border-color:#4CAF50;background:#C8E6C9}
+.quiz-opt.wrong-ans{border-color:#F44336;background:#FFCDD2}
+.submit-quiz-btn{background:linear-gradient(135deg,#43A047,#2E7D32);color:white;border:none;padding:14px 40px;border-radius:25px;font-size:1.2rem;font-weight:bold;cursor:pointer;margin:10px 6px 0;box-shadow:0 4px 10px rgba(46,125,50,.4)}
+.quiz-score-box{background:#FFF9C4;border:2px solid #FBC02D;border-radius:18px;padding:18px;text-align:center;font-size:1.3rem;font-weight:bold;margin-bottom:18px}
+table.vocab-table{width:100%;border-collapse:collapse}
+.vocab-table th{background:var(--secondary);color:white;padding:10px;font-size:1.05rem}
+.vocab-table td{padding:10px;border-bottom:1px solid #eee;font-size:1.15rem;text-align:center}
+.vocab-table td.ar{font-size:1.4rem;cursor:pointer}
+.vocab-table tr:nth-child(even){background:#FAFAFA}
+.vocab-group td{background:#E8F5E9!important;color:#1B5E20;font-size:1.2rem!important}
+.modal-overlay{position:fixed;top:0;left:0;width:100vw;height:100vh;background:rgba(0,0,0,.7);z-index:100;display:none;justify-content:center;align-items:center;padding:20px}
+.modal-overlay.active{display:flex}
+.reward-card{background:white;border-radius:30px;padding:30px;text-align:center;max-width:480px;width:100%;box-shadow:0 20px 40px rgba(0,0,0,.3);border:5px solid #FFD54F;animation:pop .4s}
+@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+.reward-icon{font-size:3.6rem;margin-bottom:10px}
+.reward-title{color:#2E7D32;font-size:2rem;margin-bottom:8px}
+.reward-subtitle{color:#E65100;font-size:1.2rem;margin-bottom:18px}
+.primary-action-btn{background:linear-gradient(135deg,#43A047,#2E7D32);color:white;border:none;padding:12px 28px;border-radius:25px;font-size:1.1rem;font-weight:bold;cursor:pointer;margin:4px}
+.instructions-list{text-align:right;line-height:1.9;font-size:1.05rem;background:#F5F5F5;padding:20px;border-radius:15px;width:100%;direction:ltr;text-align:left}
+.instructions-list li{list-style:none}
+.confetti{position:fixed;top:-20px;width:10px;height:14px;z-index:200;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+@media print{header,.progress-container,.section-header,.back-btn,.icon-btn{display:none!important}#app{padding:0}body{background:white}}
+@media (max-width:600px){.main-title{font-size:1.6rem}.options-grid{grid-template-columns:1fr}.match-container{flex-direction:row}.quiz-opts{grid-template-columns:1fr}.story-para p{font-size:1.15rem}.poem-grid{grid-template-columns:1fr}.lesson-tab{min-width:100px}.sunmoon-word{font-size:2.2rem}}
+
+.story-para p{font-size:1.75rem}.poem-line{font-size:1.6rem}.poem-grid{grid-template-columns:1fr 1fr}
+.word-arabic{font-size:2rem}.option-btn{font-size:1.8rem}.quiz-opt{font-size:1.4rem}.quiz-q .qtext{font-size:1.45rem;cursor:pointer}
+.activity-line{font-size:1.4rem}.fillbox{font-size:1.35rem}
+.big-letters{display:flex;gap:16px;justify-content:center;margin-bottom:12px}
+.big-letter{font-size:3.4rem;background:#fff;border:4px solid #FFB300;color:#D84315;border-radius:24px;width:96px;height:96px;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 5px 0 #FFA000}
+.letter-chip{font-size:1.6rem}
+.train{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;direction:rtl}
+.wagon{color:#fff;font-size:1.8rem;width:58px;height:58px;border-radius:12px;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 5px 0 #37474F;border:3px solid #fff}
+.say-btn{background:#fff;border:2px solid #FFB74D;border-radius:50%;width:34px;height:34px;cursor:pointer;font-size:1rem;margin-right:6px}
+.pic-items{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px;margin-bottom:10px}
+.pic-item{background:#fff;border-radius:16px;padding:10px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px;box-shadow:0 3px 8px rgba(0,0,0,.08)}
+.pic-svg{width:90px;height:90px}.pic-svg svg{width:100%;height:100%}
+.letter-slot{position:relative}.letter-slot small{font-size:.9rem;color:#90A4AE;font-family:'Manjari',sans-serif}
+#homePic svg{width:100%;height:100%}#homeTitle{cursor:pointer}
+@media (max-width:600px){.poem-grid{grid-template-columns:1fr}.story-para p{font-size:1.35rem}}
+.count-box{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;max-width:170px}.count-box span{width:30px;height:30px;display:inline-block}.count-box svg{width:100%;height:100%}
+.count-box.big{max-width:420px;gap:10px;margin-bottom:12px;background:#F1F8E9;border-radius:20px;padding:14px}.count-box.big span{width:62px;height:62px;cursor:pointer;transition:transform .2s}.count-box.big span.tapped{transform:scale(.85);opacity:.55}
+.dict-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(105px,1fr));gap:10px}
+.dict-card{background:#fff;border-radius:16px;padding:8px;text-align:center;cursor:pointer;box-shadow:0 3px 8px rgba(0,0,0,.08);display:flex;flex-direction:column;align-items:center;gap:4px}
+.dict-card:hover{transform:translateY(-3px)}.dict-l{background:#880E4F;color:#fff;border-radius:50%;width:40px;height:40px;display:flex;align-items:center;justify-content:center;font-size:1.5rem}
+.dict-s{width:60px;height:60px}.dict-s svg{width:100%;height:100%}.dict-w{font-size:1.35rem;color:#1B5E20}
+</style></head><body>
+<div id="app">
+<header>
+ <div class="logo-area" onclick="showScreen('homeScreen')"><div style="font-size:1.8rem;">📚</div><div><h1 class="ar">اللُّغَةُ الْعَرَبِيَّةُ</h1><span id="hdrTag">STD 1 · UNIT 6</span><div class="sub ml">ഒന്നാം ക്ലാസ് • യൂണിറ്റ് 6 • <span class="ar" id="hdrTitle"></span></div></div></div>
+ <div class="stats-bar"><div class="stat-item">⭐ <span id="valScore">0</span></div><div class="stat-item">❤️ <span id="valLives">3</span></div><div class="stat-item">🏆 <span id="valStars">0</span></div></div>
+ <div class="controls"><button class="icon-btn" id="btnAudioToggle" onclick="toggleAudio()" title="Sound">🔊</button><button class="icon-btn" onclick="toggleFullscreen()" title="Fullscreen">⛶</button><button class="icon-btn" onclick="showScreen('homeScreen')" title="Home">🏠</button></div>
+</header>
+<div class="progress-container"><div class="progress-bar" id="progressBar"></div></div>
+
+<div id="homeScreen" class="screen active"><div class="home-card">
+ <div class="lesson-badge ar" id="homeBadge"></div>
+ <div id="homePic" style="width:120px;height:120px;margin:0 auto 6px"></div>
+ <h1 class="main-title ar" id="homeTitle"></h1>
+ <h2 class="sub-title ml" id="homeSub"></h2>
+ <div class="author-tag ml">Prepared by KATF STATE IT WING</div>
+ <div class="menu-grid">
+  <button class="btn-menu b1" onclick="showScreen('readingScreen')">📖 Read the Lesson</button>
+  <button class="btn-menu b2" onclick="showScreen('learnScreen')">🗂️ Learn Words</button>
+  <button class="btn-menu b6" onclick="showScreen('activitiesScreen')">📝 Activities</button>
+  <button class="btn-menu b3" onclick="showScreen('gamesMenuScreen')">🎮 Play Games</button>
+  <button class="btn-menu b4" onclick="showScreen('quizScreen')">❓ Quiz</button>
+  <button class="btn-menu b7" onclick="showScreen('vocabScreen')">📚 Vocabulary</button>
+  <button class="btn-menu b8" onclick="showScreen('instructionsScreen')">ℹ️ Instructions</button>
+ </div>
+</div></div>
+
+<div id="readingScreen" class="screen"><div class="section-header"><div class="section-title ar">📖 نَقْرَأُ</div><button class="back-btn" onclick="showScreen('homeScreen')">Back</button></div><div class="content-box"><div style="text-align:center;margin-bottom:18px;"><button class="read-all-btn" onclick="readAllStory()">🔊 Read All / Stop</button></div><div id="storyContainer"></div></div></div>
+
+<div id="learnScreen" class="screen"><div class="section-header"><div class="section-title ar">🗂️ نَتَعَلَّمُ الْكَلِمَاتِ</div><button class="back-btn" onclick="showScreen('homeScreen')">Back</button></div><div class="content-box"><div class="cards-grid" id="learnCardsGrid"></div><div id="letterFocus"></div></div></div>
+
+<div id="activitiesScreen" class="screen"><div class="section-header"><div class="section-title ar">📝 نَشَاطَاتٌ</div><button class="back-btn" onclick="showScreen('homeScreen')">Back</button></div><div class="content-box" id="activitiesContainer"></div></div>
+
+<div id="gamesMenuScreen" class="screen"><div class="section-header"><div class="section-title ar">🎮 اِخْتَرْ لُعْبَةً</div><button class="back-btn" onclick="showScreen('homeScreen')">Back</button></div>
+ <div class="menu-grid" style="max-width:720px;margin:10px auto;">
+  <button class="btn-menu b1" onclick="launchGame(1)">1. Guess the Picture</button>
+  <button class="btn-menu b2" onclick="launchGame(2)">2. Match the Picture</button>
+  <button class="btn-menu b3" onclick="launchGame(3)">3. Find Missing Letter</button>
+  <button class="btn-menu b4" onclick="launchGame(4)">4. Arrange the Letters</button>
+  <button class="btn-menu b9" onclick="launchGame(5)">5. Lines in Order</button>
+  <button class="btn-menu b6" onclick="launchGame(6)">6. First Letter</button>
+  <button class="btn-menu b5" onclick="launchGame(7)">7. Join the Letters</button>
+  <button class="btn-menu b10" onclick="launchGame(8)">8. Letter Hunt</button>
+  <button class="btn-menu b2" id="btnG9" onclick="launchGame(9)" style="display:none">9. 🔢 Count with me</button>
+ </div></div>
+
+<div id="gameScreen" class="screen"><div class="game-box">
+ <div class="game-top"><button class="back-btn" onclick="showScreen('gamesMenuScreen')">Back</button><span class="round-pill" id="roundPill"></span></div>
+ <div class="game-instruction ar" id="gameInstruction"></div>
+ <div id="gameArea" style="width:100%;display:flex;flex-direction:column;align-items:center;"></div>
+</div></div>
+
+<div id="quizScreen" class="screen"><div class="section-header"><div class="section-title ar">❓ اِخْتِبَارٌ سَرِيعٌ</div><button class="back-btn" onclick="showScreen('homeScreen')">Back</button></div><div class="content-box"><div class="ml" style="text-align:center;color:#607D8B;margin-bottom:12px">🔊 ചോദ്യത്തിലോ ഉത്തരത്തിലോ തൊട്ടാൽ കേൾക്കാം</div><div id="quizScoreBox" style="display:none;" class="quiz-score-box"></div><div id="quizContainer"></div><div style="text-align:center;"><button class="submit-quiz-btn" onclick="submitQuiz()">✅ Submit Answers</button><button class="submit-quiz-btn" style="background:linear-gradient(135deg,#78909C,#546E7A)" onclick="renderQuiz()">🔄 Try Again</button></div></div></div>
+
+<div id="vocabScreen" class="screen"><div class="section-header"><div class="section-title ar">📚 مُعْجَمُ الْمُفْرَدَاتِ</div><button class="back-btn" onclick="showScreen('homeScreen')">Back</button></div><div class="content-box"><table class="vocab-table"><thead><tr><th class="ar">الْكَلِمَةُ</th><th>Meaning (മലയാളം)</th><th>English</th></tr></thead><tbody id="vocabTableBody"></tbody></table></div></div>
+
+<div id="instructionsScreen" class="screen"><div class="section-header"><div class="section-title">ℹ️ Instructions</div><button class="back-btn" onclick="showScreen('homeScreen')">Back</button></div><div class="content-box"><div class="instructions-list"><ul>
+ <li>• 📖 Read the lesson. Press 🔊 to hear each line. "Read All" reads everything and highlights the line being read.</li>
+ <li>• 🗂️ Touch a word card to hear the word. The lesson's letter is shown below the cards.</li>
+ <li>• 📝 Activities follow the textbook. Press ✅ to check and 💡 to see the answer.</li>
+ <li>• 🎮 Eight games: picture words, matching, missing letter, arranging letters, putting lines in order, first letter, joining letters and letter hunt.</li>
+ <li>• ❤️ 3 lives in each game. ⭐ points and 🏆 stars for correct answers.</li>
+ <li>• ❓ In the quiz, touch the question or an answer to hear it.</li>
+ <li class="ml">• അധ്യാപകർക്കും രക്ഷിതാക്കൾക്കും: കുട്ടിയോടൊപ്പം ഇരുന്ന് ഓരോ വാക്കും കേൾപ്പിച്ച് ആവർത്തിപ്പിക്കുക. 🎉</li>
+</ul></div></div></div>
+</div>
+
+<div class="modal-overlay" id="rewardModal"><div class="reward-card"><div class="reward-icon" id="rewardIcon">🏅</div><h2 class="reward-title">Excellent! 🎉</h2><p class="reward-subtitle ar">أَحْسَنْتَ! مُمْتَازٌ</p><button class="primary-action-btn" onclick="replayGame()">🔄 Play Again</button><button class="primary-action-btn" style="background:linear-gradient(135deg,#1E88E5,#1565C0)" onclick="closeRewardModal()">🎮 More Games</button></div></div>
+<div class="modal-overlay" id="overModal"><div class="reward-card" style="border-color:#EF9A9A"><div class="reward-icon">💔</div><h2 class="reward-title" style="color:#C62828">Try again!</h2><p class="reward-subtitle ml">ജീവൻ തീർന്നു. വീണ്ടും ശ്രമിക്കൂ!</p><button class="primary-action-btn" onclick="closeOver(true)">🔄 Restart</button><button class="primary-action-btn" style="background:linear-gradient(135deg,#78909C,#546E7A)" onclick="closeOver(false)">🏠 Home</button></div></div>
+
+<script>
+/* ================= SVG PICTURES ================= */
+const S0={
+car:"<svg viewBox='0 0 100 100'><path d='M12 62 Q14 44 30 42 L40 28 Q44 24 52 24 L66 24 Q72 24 76 30 L84 42 Q94 44 94 56 L94 66 L12 66Z' fill='#E53935'/><path d='M44 30 L64 30 L72 42 L36 42Z' fill='#B3E5FC'/><rect x='12' y='54' width='82' height='6' fill='#1E88E5'/><circle cx='30' cy='68' r='11' fill='#263238'/><circle cx='30' cy='68' r='5' fill='#ECEFF1'/><circle cx='76' cy='68' r='11' fill='#263238'/><circle cx='76' cy='68' r='5' fill='#ECEFF1'/><circle cx='90' cy='50' r='3' fill='#FFEB3B'/></svg>",
+house:"<svg viewBox='0 0 100 100'><polygon points='50,10 8,46 92,46' fill='#455A64'/><rect x='18' y='44' width='64' height='48' fill='#D7A86E'/><rect x='42' y='64' width='16' height='28' fill='#6D4C41'/><rect x='24' y='54' width='12' height='12' fill='#B3E5FC'/><rect x='64' y='54' width='12' height='12' fill='#B3E5FC'/><rect x='66' y='16' width='10' height='20' fill='#5D4037'/></svg>",
+father:"<svg viewBox='0 0 100 100'><circle cx='50' cy='24' r='14' fill='#FFCC80'/><path d='M36 20 Q50 4 64 20' fill='#3E2723'/><path d='M42 30 Q50 34 58 30' stroke='#3E2723' stroke-width='3' fill='none'/><circle cx='45' cy='23' r='1.8' fill='#333'/><circle cx='55' cy='23' r='1.8' fill='#333'/><rect x='34' y='40' width='32' height='32' rx='8' fill='#FFF8E1' stroke='#BCAAA4'/><rect x='37' y='72' width='11' height='22' fill='#5D4037'/><rect x='52' y='72' width='11' height='22' fill='#5D4037'/></svg>",
+mother:"<svg viewBox='0 0 100 100'><path d='M30 30 Q30 6 50 6 Q70 6 70 30 L76 92 H24Z' fill='#1565C0'/><circle cx='50' cy='28' r='12' fill='#FFCC80'/><circle cx='45' cy='27' r='1.8' fill='#333'/><circle cx='55' cy='27' r='1.8' fill='#333'/><path d='M45 33 Q50 37 55 33' stroke='#C62828' stroke-width='1.5' fill='none'/></svg>",
+boy:"<svg viewBox='0 0 100 100'><circle cx='50' cy='28' r='15' fill='#FFCC80'/><path d='M35 24 Q50 4 65 24' fill='#5D4037'/><circle cx='45' cy='28' r='2' fill='#333'/><circle cx='55' cy='28' r='2' fill='#333'/><path d='M45 34 Q50 38 55 34' stroke='#333' fill='none' stroke-width='1.5'/><rect x='36' y='45' width='28' height='28' rx='8' fill='#FDD835'/><rect x='38' y='73' width='9' height='20' fill='#1E88E5'/><rect x='53' y='73' width='9' height='20' fill='#1E88E5'/></svg>",
+girl:"<svg viewBox='0 0 100 100'><circle cx='30' cy='30' r='8' fill='#5D4037'/><circle cx='70' cy='30' r='8' fill='#5D4037'/><circle cx='50' cy='28' r='15' fill='#FFCC80'/><path d='M35 26 Q50 6 65 26' fill='#5D4037'/><circle cx='45' cy='28' r='2' fill='#333'/><circle cx='55' cy='28' r='2' fill='#333'/><path d='M45 34 Q50 38 55 34' stroke='#C2185B' fill='none' stroke-width='1.5'/><path d='M36 45 H64 L72 80 H28Z' fill='#EC407A'/><rect x='40' y='80' width='7' height='14' fill='#FFCC80'/><rect x='53' y='80' width='7' height='14' fill='#FFCC80'/></svg>",
+redlight:"<svg viewBox='0 0 100 100'><rect x='46' y='70' width='8' height='28' fill='#607D8B'/><rect x='30' y='4' width='40' height='70' rx='8' fill='#37474F'/><circle cx='50' cy='20' r='10' fill='#F44336'/><circle cx='50' cy='39' r='10' fill='#5D4037'/><circle cx='50' cy='58' r='10' fill='#2E3B2E'/></svg>",
+greenlight:"<svg viewBox='0 0 100 100'><rect x='46' y='70' width='8' height='28' fill='#607D8B'/><rect x='30' y='4' width='40' height='70' rx='8' fill='#37474F'/><circle cx='50' cy='20' r='10' fill='#4E342E'/><circle cx='50' cy='39' r='10' fill='#5D4037'/><circle cx='50' cy='58' r='10' fill='#66BB6A'/></svg>",
+red:"<svg viewBox='0 0 100 100'><rect x='14' y='24' width='72' height='52' rx='12' fill='#E53935'/></svg>",
+green:"<svg viewBox='0 0 100 100'><rect x='14' y='24' width='72' height='52' rx='12' fill='#43A047'/></svg>",
+yellow:"<svg viewBox='0 0 100 100'><rect x='14' y='24' width='72' height='52' rx='12' fill='#FDD835'/></svg>",
+elephant:"<svg viewBox='0 0 100 100'><ellipse cx='54' cy='52' rx='32' ry='24' fill='#90A4AE'/><rect x='30' y='66' width='12' height='24' fill='#90A4AE'/><rect x='62' y='66' width='12' height='24' fill='#90A4AE'/><circle cx='26' cy='42' r='16' fill='#90A4AE'/><ellipse cx='36' cy='40' rx='10' ry='14' fill='#B0BEC5'/><path d='M14 46 Q8 66 16 82' stroke='#90A4AE' stroke-width='8' fill='none' stroke-linecap='round'/><circle cx='22' cy='38' r='2.5' fill='#333'/><path d='M18 52 L12 56' stroke='#fff' stroke-width='3'/></svg>",
+monkey:"<svg viewBox='0 0 100 100'><path d='M70 72 Q94 70 88 44' stroke='#8D6E63' stroke-width='5' fill='none'/><ellipse cx='50' cy='70' rx='20' ry='18' fill='#8D6E63'/><circle cx='26' cy='36' r='10' fill='#8D6E63'/><circle cx='74' cy='36' r='10' fill='#8D6E63'/><circle cx='50' cy='38' r='22' fill='#8D6E63'/><ellipse cx='50' cy='44' rx='15' ry='13' fill='#FFE0B2'/><circle cx='43' cy='36' r='3' fill='#333'/><circle cx='57' cy='36' r='3' fill='#333'/><path d='M43 48 Q50 54 57 48' stroke='#333' stroke-width='2' fill='none'/></svg>",
+truck:"<svg viewBox='0 0 100 100'><rect x='6' y='34' width='56' height='34' fill='#FFB300'/><path d='M62 44 H82 L94 58 V68 H62Z' fill='#FDD835'/><rect x='68' y='48' width='12' height='10' fill='#B3E5FC'/><circle cx='22' cy='72' r='9' fill='#263238'/><circle cx='44' cy='72' r='9' fill='#263238'/><circle cx='80' cy='72' r='9' fill='#263238'/><circle cx='22' cy='72' r='4' fill='#ECEFF1'/><circle cx='44' cy='72' r='4' fill='#ECEFF1'/><circle cx='80' cy='72' r='4' fill='#ECEFF1'/></svg>",
+tree:"<svg viewBox='0 0 100 100'><rect x='43' y='55' width='14' height='40' rx='3' fill='#795548'/><circle cx='50' cy='38' r='24' fill='#43A047'/><circle cx='30' cy='48' r='16' fill='#66BB6A'/><circle cx='70' cy='48' r='16' fill='#66BB6A'/><circle cx='50' cy='22' r='14' fill='#81C784'/></svg>",
+guard:"<svg viewBox='0 0 100 100'><circle cx='50' cy='28' r='13' fill='#FFCC80'/><path d='M34 20 H66 L62 12 H38Z' fill='#558B2F'/><rect x='32' y='19' width='36' height='4' fill='#33691E'/><circle cx='45' cy='29' r='1.8' fill='#333'/><circle cx='55' cy='29' r='1.8' fill='#333'/><rect x='34' y='42' width='32' height='30' rx='6' fill='#B0BEC5'/><rect x='44' y='46' width='12' height='5' fill='#FDD835'/><rect x='37' y='72' width='11' height='22' fill='#558B2F'/><rect x='52' y='72' width='11' height='22' fill='#558B2F'/></svg>",
+ticket:"<svg viewBox='0 0 100 100'><path d='M10 30 H90 V44 Q82 50 90 56 V70 H10 V56 Q18 50 10 44Z' fill='#FFCA28'/><line x1='66' y1='32' x2='66' y2='68' stroke='#E65100' stroke-dasharray='4 3' stroke-width='2'/><text x='38' y='57' font-size='18' text-anchor='middle' fill='#E65100' font-weight='bold'>٥</text></svg>",
+plane:"<svg viewBox='0 0 100 100'><path d='M8 52 Q8 44 20 44 L82 44 Q96 46 96 52 Q96 58 82 60 L20 60 Q8 60 8 52Z' fill='#E3F2FD' stroke='#1E88E5' stroke-width='2'/><path d='M44 46 L30 18 H40 L62 46Z' fill='#1E88E5'/><path d='M44 58 L30 86 H40 L62 58Z' fill='#1E88E5'/><path d='M14 46 L8 30 H16 L26 46Z' fill='#E53935'/><g fill='#1565C0'><circle cx='70' cy='51' r='3'/><circle cx='60' cy='51' r='3'/><circle cx='80' cy='51' r='3'/></g></svg>",
+train:"<svg viewBox='0 0 100 100'><rect x='10' y='40' width='50' height='30' rx='4' fill='#E53935'/><rect x='56' y='26' width='32' height='44' rx='4' fill='#1E88E5'/><rect x='62' y='32' width='20' height='14' fill='#B3E5FC'/><rect x='18' y='22' width='12' height='20' fill='#455A64'/><g fill='#FDD835'><rect x='16' y='46' width='12' height='10'/><rect x='34' y='46' width='12' height='10'/></g><g fill='#263238'><circle cx='22' cy='74' r='8'/><circle cx='44' cy='74' r='8'/><circle cx='72' cy='74' r='8'/></g><rect x='4' y='82' width='92' height='4' fill='#6D4C41'/></svg>",
+bike:"<svg viewBox='0 0 100 100'><circle cx='24' cy='64' r='17' fill='none' stroke='#37474F' stroke-width='4'/><circle cx='76' cy='64' r='17' fill='none' stroke='#37474F' stroke-width='4'/><path d='M24 64 L42 40 L70 40 L76 64 M42 40 L52 64 L70 40 M24 64 H52' stroke='#EC407A' stroke-width='4' fill='none'/><path d='M38 34 H48' stroke='#333' stroke-width='5'/><path d='M70 40 L66 28 H76' stroke='#333' stroke-width='3' fill='none'/></svg>",
+owl:"<svg viewBox='0 0 100 100'><ellipse cx='50' cy='56' rx='28' ry='34' fill='#8D6E63'/><polygon points='26,28 32,14 40,28' fill='#8D6E63'/><polygon points='60,28 68,14 74,28' fill='#8D6E63'/><circle cx='38' cy='42' r='11' fill='#fff'/><circle cx='62' cy='42' r='11' fill='#fff'/><circle cx='38' cy='42' r='5' fill='#212121'/><circle cx='62' cy='42' r='5' fill='#212121'/><polygon points='46,52 54,52 50,60' fill='#FFA000'/><ellipse cx='50' cy='74' rx='16' ry='12' fill='#D7CCC8'/></svg>",
+berry:"<svg viewBox='0 0 100 100'><path d='M50 14 Q60 6 70 14' stroke='#43A047' stroke-width='4' fill='none'/><g fill='#6A1B9A'><circle cx='44' cy='30' r='9'/><circle cx='58' cy='30' r='9'/><circle cx='38' cy='46' r='9'/><circle cx='52' cy='46' r='9'/><circle cx='64' cy='46' r='9'/><circle cx='44' cy='62' r='9'/><circle cx='58' cy='62' r='9'/><circle cx='51' cy='76' r='9'/></g><g fill='#BA68C8'><circle cx='42' cy='28' r='2.5'/><circle cx='50' cy='44' r='2.5'/><circle cx='56' cy='60' r='2.5'/></g></svg>",
+worm:"<svg viewBox='0 0 100 100'><path d='M12 66 Q24 46 36 66 Q48 86 60 66 Q72 46 84 60' stroke='#F48FB1' stroke-width='14' fill='none' stroke-linecap='round'/><circle cx='86' cy='56' r='2.5' fill='#333'/></svg>",
+chick:"<svg viewBox='0 0 100 100'><ellipse cx='50' cy='62' rx='26' ry='22' fill='#FFEE58'/><circle cx='56' cy='34' r='16' fill='#FFEE58'/><circle cx='61' cy='31' r='3' fill='#333'/><polygon points='70,36 82,39 70,43' fill='#FB8C00'/><path d='M32 58 Q40 50 48 60' fill='#FDD835'/><path d='M42 84 V92 M58 84 V92' stroke='#FB8C00' stroke-width='3'/></svg>",
+toy:"<svg viewBox='0 0 100 100'><circle cx='30' cy='26' r='10' fill='#A1887F'/><circle cx='70' cy='26' r='10' fill='#A1887F'/><circle cx='50' cy='38' r='20' fill='#A1887F'/><ellipse cx='50' cy='72' rx='24' ry='22' fill='#A1887F'/><ellipse cx='50' cy='44' rx='8' ry='6' fill='#D7CCC8'/><circle cx='43' cy='34' r='2.5' fill='#333'/><circle cx='57' cy='34' r='2.5' fill='#333'/><circle cx='50' cy='42' r='2.5' fill='#333'/><ellipse cx='50' cy='74' rx='12' ry='12' fill='#D7CCC8'/><path d='M38 56 L50 62 L62 56 L50 52Z' fill='#E53935'/></svg>",
+phone:"<svg viewBox='0 0 100 100'><rect x='30' y='8' width='40' height='84' rx='8' fill='#263238'/><rect x='34' y='16' width='32' height='60' fill='#4FC3F7'/><circle cx='50' cy='84' r='4' fill='#78909C'/></svg>",
+crow:"<svg viewBox='0 0 100 100'><ellipse cx='50' cy='58' rx='26' ry='18' fill='#37474F'/><path d='M28 58 L8 70 L30 66Z' fill='#263238'/><circle cx='72' cy='42' r='13' fill='#37474F'/><polygon points='83,40 98,45 83,48' fill='#78909C'/><circle cx='75' cy='39' r='3' fill='#fff'/><circle cx='76' cy='39' r='1.5' fill='#000'/><path d='M40 52 Q55 40 66 56' fill='#263238'/><line x1='46' y1='75' x2='44' y2='88' stroke='#455A64' stroke-width='3'/><line x1='56' y1='75' x2='58' y2='88' stroke='#455A64' stroke-width='3'/></svg>",
+parrot:"<svg viewBox='0 0 100 100'><path d='M44 70 L36 96 L50 74Z' fill='#1E88E5'/><ellipse cx='50' cy='56' rx='18' ry='24' fill='#43A047'/><circle cx='56' cy='30' r='14' fill='#43A047'/><path d='M66 28 Q80 30 72 44 Q70 36 64 36Z' fill='#FFA000'/><circle cx='58' cy='26' r='3' fill='#fff'/><circle cx='59' cy='26' r='1.5' fill='#000'/><path d='M36 50 Q44 44 52 64' fill='#E53935'/></svg>",
+rabbit:"<svg viewBox='0 0 100 100'><ellipse cx='38' cy='22' rx='7' ry='20' fill='#ECEFF1' stroke='#B0BEC5'/><ellipse cx='60' cy='22' rx='7' ry='20' fill='#ECEFF1' stroke='#B0BEC5'/><ellipse cx='38' cy='22' rx='3' ry='14' fill='#F8BBD0'/><ellipse cx='60' cy='22' rx='3' ry='14' fill='#F8BBD0'/><circle cx='49' cy='50' r='18' fill='#ECEFF1' stroke='#B0BEC5'/><ellipse cx='50' cy='78' rx='24' ry='16' fill='#ECEFF1' stroke='#B0BEC5'/><circle cx='43' cy='47' r='2.5' fill='#333'/><circle cx='55' cy='47' r='2.5' fill='#333'/><circle cx='49' cy='55' r='2.5' fill='#F06292'/></svg>",
+park:"<svg viewBox='0 0 100 100'><rect x='8' y='30' width='10' height='62' fill='#8D6E63'/><rect x='82' y='30' width='10' height='62' fill='#8D6E63'/><rect x='8' y='24' width='84' height='14' rx='4' fill='#A1887F'/><g fill='#D7A86E'><rect x='20' y='40' width='14' height='52'/><rect x='36' y='40' width='14' height='52'/><rect x='52' y='40' width='14' height='52'/><rect x='68' y='40' width='12' height='52'/></g><circle cx='30' cy='12' r='8' fill='#EF5350'/><circle cx='70' cy='10' r='8' fill='#42A5F5'/></svg>",
+fast:"<svg viewBox='0 0 100 100'><g stroke='#FF7043' stroke-width='5' stroke-linecap='round'><line x1='6' y1='40' x2='30' y2='40'/><line x1='2' y1='54' x2='26' y2='54'/><line x1='8' y1='68' x2='28' y2='68'/></g><g transform='translate(10 0)'><path d='M22 62 Q24 44 40 42 L50 28 Q54 24 62 24 L72 24 Q78 24 82 30 L88 42 Q94 44 94 56 L94 66 L22 66Z' fill='#E53935'/><circle cx='40' cy='68' r='10' fill='#263238'/><circle cx='80' cy='68' r='10' fill='#263238'/></g></svg>"
+};
+const S1={
+chicks:"<svg viewBox='0 0 100 100'><g fill='#FBC02D'><ellipse cx='32' cy='52' rx='12' ry='16'/><ellipse cx='52' cy='46' rx='13' ry='18'/><ellipse cx='70' cy='54' rx='11' ry='15'/></g><g fill='#E57373'><polygon points='28,38 34,26 38,40'/><polygon points='48,30 54,16 58,32'/><polygon points='66,42 72,30 76,44'/></g><g fill='#fff'><circle cx='30' cy='48' r='4'/><circle cx='50' cy='42' r='4.5'/><circle cx='68' cy='50' r='4'/></g><g fill='#333'><circle cx='30' cy='48' r='2'/><circle cx='50' cy='42' r='2'/><circle cx='68' cy='50' r='2'/></g><path d='M10 62 Q50 100 90 62Z' fill='#8D6E63'/><path d='M14 66 Q50 86 86 66 M20 74 Q50 90 80 74' stroke='#5D4037' stroke-width='2' fill='none'/></svg>",
+bee:"<svg viewBox='0 0 100 100'><ellipse cx='38' cy='34' rx='16' ry='12' fill='#E3F2FD' opacity='.9' stroke='#90CAF9'/><ellipse cx='62' cy='34' rx='16' ry='12' fill='#E3F2FD' opacity='.9' stroke='#90CAF9'/><ellipse cx='50' cy='60' rx='26' ry='20' fill='#FDD835'/><rect x='38' y='42' width='7' height='36' fill='#212121'/><rect x='54' y='42' width='7' height='36' fill='#212121'/><circle cx='78' cy='54' r='12' fill='#212121'/><circle cx='82' cy='51' r='3' fill='#fff'/><path d='M80 42 Q84 30 90 30 M76 42 Q74 30 80 28' stroke='#212121' stroke-width='2' fill='none'/><polygon points='24,60 14,64 24,66' fill='#212121'/></svg>",
+rose:"<svg viewBox='0 0 100 100'><path d='M50 56 V96' stroke='#388E3C' stroke-width='4'/><path d='M50 78 Q34 70 30 80 Q42 86 50 80' fill='#43A047'/><path d='M50 72 Q66 64 70 74 Q58 80 50 74' fill='#43A047'/><circle cx='50' cy='36' r='24' fill='#E53935'/><path d='M38 30 Q50 16 62 30 Q50 40 38 30Z' fill='#C62828'/><path d='M34 40 Q50 52 66 40' stroke='#B71C1C' stroke-width='3' fill='none'/><circle cx='50' cy='32' r='6' fill='#B71C1C'/></svg>",
+honey:"<svg viewBox='0 0 100 100'><path d='M22 40 Q22 30 32 30 H68 Q78 30 78 40 V80 Q78 92 66 92 H34 Q22 92 22 80Z' fill='#FFB300'/><rect x='26' y='22' width='48' height='10' rx='4' fill='#8D6E63'/><path d='M22 44 Q36 54 50 44 Q64 54 78 44' fill='#FFCA28'/><line x1='70' y1='6' x2='52' y2='40' stroke='#A1887F' stroke-width='5'/><text x='50' y='76' font-size='14' text-anchor='middle' fill='#E65100' font-weight='bold'>عَسَل</text></svg>",
+grapes:"<svg viewBox='0 0 100 100'><path d='M50 14 Q56 4 66 8' stroke='#6D4C41' stroke-width='4' fill='none'/><path d='M54 14 Q74 6 80 20 Q66 24 54 14Z' fill='#43A047'/><g fill='#6A1B9A'><circle cx='38' cy='26' r='9'/><circle cx='56' cy='26' r='9'/><circle cx='30' cy='42' r='9'/><circle cx='47' cy='42' r='9'/><circle cx='64' cy='42' r='9'/><circle cx='38' cy='58' r='9'/><circle cx='56' cy='58' r='9'/><circle cx='47' cy='74' r='9'/></g><g fill='#BA68C8'><circle cx='36' cy='24' r='2.5'/><circle cx='45' cy='40' r='2.5'/><circle cx='54' cy='56' r='2.5'/></g></svg>",
+bird:"<svg viewBox='0 0 100 100'><path d='M30 66 L10 84 L34 74Z' fill='#1E88E5'/><ellipse cx='48' cy='58' rx='24' ry='20' fill='#42A5F5'/><ellipse cx='52' cy='64' rx='14' ry='11' fill='#E3F2FD'/><circle cx='66' cy='36' r='16' fill='#42A5F5'/><circle cx='70' cy='32' r='4' fill='#fff'/><circle cx='71' cy='32' r='2' fill='#000'/><polygon points='80,38 94,42 80,46' fill='#FF7043'/><path d='M34 52 Q46 40 58 60' fill='#1E88E5'/><path d='M44 78 V90 M54 78 V90' stroke='#FF7043' stroke-width='3'/></svg>",
+chick:"<svg viewBox='0 0 100 100'><ellipse cx='50' cy='62' rx='26' ry='22' fill='#FFEE58'/><circle cx='56' cy='34' r='16' fill='#FFEE58'/><circle cx='61' cy='31' r='3' fill='#333'/><polygon points='70,36 82,39 70,43' fill='#FB8C00'/><path d='M32 58 Q40 50 48 60' fill='#FDD835'/><path d='M42 84 V92 M58 84 V92' stroke='#FB8C00' stroke-width='3'/></svg>",
+fox:"<svg viewBox='0 0 100 100'><path d='M80 70 Q100 50 88 30 Q86 55 70 62Z' fill='#FB8C00'/><ellipse cx='60' cy='66' rx='22' ry='14' fill='#FB8C00'/><polygon points='22,30 30,10 38,32' fill='#E65100'/><polygon points='42,32 50,10 56,34' fill='#E65100'/><path d='M20 34 L58 34 L40 62Z' fill='#FB8C00'/><path d='M30 48 L50 48 L40 62Z' fill='#fff'/><circle cx='40' cy='61' r='3' fill='#333'/><circle cx='32' cy='42' r='2.5' fill='#333'/><circle cx='48' cy='42' r='2.5' fill='#333'/></svg>",
+frog:"<svg viewBox='0 0 100 100'><ellipse cx='50' cy='64' rx='34' ry='22' fill='#66BB6A'/><circle cx='32' cy='38' r='12' fill='#66BB6A'/><circle cx='68' cy='38' r='12' fill='#66BB6A'/><circle cx='32' cy='38' r='6' fill='#fff'/><circle cx='68' cy='38' r='6' fill='#fff'/><circle cx='32' cy='38' r='3' fill='#000'/><circle cx='68' cy='38' r='3' fill='#000'/><path d='M34 64 Q50 76 66 64' stroke='#1B5E20' stroke-width='3' fill='none'/><ellipse cx='20' cy='86' rx='12' ry='5' fill='#43A047'/><ellipse cx='80' cy='86' rx='12' ry='5' fill='#43A047'/></svg>",
+four:"<svg viewBox='0 0 100 100'><rect x='10' y='10' width='80' height='80' rx='18' fill='#FFF3E0' stroke='#FB8C00' stroke-width='4'/><text x='50' y='70' font-size='56' text-anchor='middle' fill='#E65100' font-weight='bold'>٤</text></svg>",
+flower:"<svg viewBox='0 0 100 100'><path d='M50 54 V96' stroke='#388E3C' stroke-width='4'/><path d='M50 80 Q36 70 30 78 Q40 88 50 82' fill='#43A047'/><g fill='#EC407A'><circle cx='50' cy='22' r='12'/><circle cx='68' cy='36' r='12'/><circle cx='62' cy='56' r='12'/><circle cx='38' cy='56' r='12'/><circle cx='32' cy='36' r='12'/></g><circle cx='50' cy='40' r='10' fill='#FDD835'/></svg>",
+human:"<svg viewBox='0 0 100 100'><circle cx='50' cy='22' r='12' fill='#FFCC80'/><path d='M38 16 Q50 4 62 16' fill='#212121'/><rect x='36' y='36' width='28' height='32' rx='8' fill='#43A047'/><rect x='26' y='38' width='9' height='26' rx='4' fill='#FFCC80'/><rect x='65' y='38' width='9' height='26' rx='4' fill='#FFCC80'/><rect x='38' y='68' width='10' height='24' fill='#455A64'/><rect x='52' y='68' width='10' height='24' fill='#455A64'/></svg>",
+night:"<svg viewBox='0 0 100 100'><rect width='100' height='100' rx='16' fill='#1A237E'/><circle cx='46' cy='50' r='28' fill='#FFF59D'/><circle cx='60' cy='42' r='26' fill='#1A237E'/><g fill='#fff'><circle cx='78' cy='22' r='2'/><circle cx='20' cy='78' r='2'/><circle cx='82' cy='70' r='1.5'/><circle cx='24' cy='20' r='1.5'/></g></svg>",
+day:"<svg viewBox='0 0 100 100'><rect width='100' height='100' rx='16' fill='#B3E5FC'/><g stroke='#FFA000' stroke-width='5' stroke-linecap='round'><line x1='50' y1='10' x2='50' y2='22'/><line x1='50' y1='78' x2='50' y2='90'/><line x1='10' y1='50' x2='22' y2='50'/><line x1='78' y1='50' x2='90' y2='50'/><line x1='22' y1='22' x2='30' y2='30'/><line x1='70' y1='70' x2='78' y2='78'/><line x1='78' y1='22' x2='70' y2='30'/><line x1='22' y1='78' x2='30' y2='70'/></g><circle cx='50' cy='50' r='20' fill='#FFCA28'/></svg>",
+garden:"<svg viewBox='0 0 100 100'><rect width='100' height='100' rx='16' fill='#B3E5FC'/><circle cx='78' cy='22' r='10' fill='#FFCA28'/><rect y='62' width='100' height='38' rx='0' fill='#7CB342'/><rect x='16' y='40' width='6' height='26' fill='#795548'/><circle cx='19' cy='36' r='14' fill='#43A047'/><g><path d='M50 64 V48' stroke='#388E3C' stroke-width='3'/><circle cx='50' cy='44' r='7' fill='#E53935'/></g><g><path d='M70 66 V52' stroke='#388E3C' stroke-width='3'/><circle cx='70' cy='48' r='6' fill='#EC407A'/></g><g><path d='M36 68 V56' stroke='#388E3C' stroke-width='3'/><circle cx='36' cy='52' r='5' fill='#FDD835'/></g><path d='M60 30 Q66 24 72 30 Q66 36 60 30Z M60 30 Q54 24 48 30 Q54 36 60 30Z' fill='#AB47BC'/></svg>",
+cucumber:"<svg viewBox='0 0 100 100'><g transform='rotate(-25 50 50)'><rect x='12' y='38' width='76' height='26' rx='13' fill='#43A047'/><g fill='#A5D6A7'><circle cx='28' cy='46' r='2'/><circle cx='44' cy='54' r='2'/><circle cx='60' cy='46' r='2'/><circle cx='74' cy='54' r='2'/></g><rect x='84' y='46' width='8' height='10' rx='3' fill='#2E7D32'/></g></svg>",
+corn:"<svg viewBox='0 0 100 100'><path d='M30 90 Q20 50 44 20 Q40 60 50 90Z' fill='#66BB6A'/><path d='M70 90 Q80 50 56 20 Q60 60 50 90Z' fill='#43A047'/><ellipse cx='50' cy='48' rx='14' ry='34' fill='#FDD835'/><g stroke='#F9A825' stroke-width='1.5'><line x1='38' y1='34' x2='62' y2='34'/><line x1='37' y1='44' x2='63' y2='44'/><line x1='37' y1='54' x2='63' y2='54'/><line x1='38' y1='64' x2='62' y2='64'/><line x1='44' y1='16' x2='44' y2='80'/><line x1='56' y1='16' x2='56' y2='80'/></g></svg>",
+dragonfly:"<svg viewBox='0 0 100 100'><g fill='#B3E5FC' stroke='#4FC3F7' stroke-width='2' opacity='.95'><ellipse cx='30' cy='32' rx='22' ry='8' transform='rotate(-15 30 32)'/><ellipse cx='70' cy='32' rx='22' ry='8' transform='rotate(15 70 32)'/><ellipse cx='32' cy='48' rx='20' ry='7' transform='rotate(12 32 48)'/><ellipse cx='68' cy='48' rx='20' ry='7' transform='rotate(-12 68 48)'/></g><rect x='46' y='40' width='8' height='54' rx='4' fill='#00897B'/><circle cx='50' cy='32' r='10' fill='#00796B'/><circle cx='45' cy='29' r='4' fill='#E0F2F1'/><circle cx='55' cy='29' r='4' fill='#E0F2F1'/></svg>",
+apple:"<svg viewBox='0 0 100 100'><path d='M50 30 Q30 18 18 38 Q10 62 30 84 Q42 94 50 86 Q58 94 70 84 Q90 62 82 38 Q70 18 50 30Z' fill='#E53935'/><path d='M50 30 Q52 16 58 10' stroke='#6D4C41' stroke-width='4' fill='none'/><path d='M56 18 Q70 8 76 20 Q64 24 56 18Z' fill='#43A047'/><ellipse cx='34' cy='44' rx='6' ry='10' fill='#EF9A9A'/></svg>",
+pomegranate:"<svg viewBox='0 0 100 100'><circle cx='50' cy='56' r='34' fill='#C2185B'/><path d='M40 24 L44 12 L50 20 L56 12 L60 24Z' fill='#AD1457'/><ellipse cx='36' cy='46' rx='7' ry='11' fill='#F48FB1' opacity='.6'/></svg>",
+pineapple:"<svg viewBox='0 0 100 100'><g fill='#43A047'><path d='M50 30 L40 4 L52 22Z'/><path d='M50 30 L60 4 L52 22Z'/><path d='M50 30 L30 12 L48 26Z'/><path d='M50 30 L70 12 L52 26Z'/></g><ellipse cx='50' cy='62' rx='24' ry='32' fill='#FFB300'/><g stroke='#E65100' stroke-width='2'><path d='M30 46 L70 82 M28 62 L58 92 M40 32 L74 62 M70 46 L30 82 M72 62 L42 92 M60 32 L26 62'/></g></svg>",
+truck:"<svg viewBox='0 0 100 100'><rect x='6' y='34' width='56' height='34' fill='#E53935'/><path d='M62 44 H82 L94 58 V68 H62Z' fill='#FDD835'/><rect x='68' y='48' width='12' height='10' fill='#B3E5FC'/><circle cx='22' cy='72' r='9' fill='#263238'/><circle cx='44' cy='72' r='9' fill='#263238'/><circle cx='80' cy='72' r='9' fill='#263238'/><circle cx='22' cy='72' r='4' fill='#ECEFF1'/><circle cx='44' cy='72' r='4' fill='#ECEFF1'/><circle cx='80' cy='72' r='4' fill='#ECEFF1'/></svg>",
+elephant:"<svg viewBox='0 0 100 100'><ellipse cx='54' cy='52' rx='32' ry='24' fill='#90A4AE'/><rect x='30' y='66' width='12' height='24' fill='#90A4AE'/><rect x='62' y='66' width='12' height='24' fill='#90A4AE'/><circle cx='26' cy='42' r='16' fill='#90A4AE'/><ellipse cx='36' cy='40' rx='10' ry='14' fill='#B0BEC5'/><path d='M14 46 Q8 66 16 82' stroke='#90A4AE' stroke-width='8' fill='none' stroke-linecap='round'/><circle cx='22' cy='38' r='2.5' fill='#333'/></svg>",
+shirt:"<svg viewBox='0 0 100 100'><path d='M34 12 L14 24 L22 44 L30 40 V90 H70 V40 L78 44 L86 24 L66 12 Q50 24 34 12Z' fill='#E53935'/><path d='M44 14 L50 26 L56 14' fill='#fff'/><g fill='#fff'><circle cx='50' cy='40' r='2'/><circle cx='50' cy='54' r='2'/><circle cx='50' cy='68' r='2'/></g></svg>",
+milk:"<svg viewBox='0 0 100 100'><path d='M30 20 H70 L66 90 H34Z' fill='#E3F2FD' stroke='#90CAF9' stroke-width='3'/><path d='M32 38 H68 L66 90 H34Z' fill='#fff'/></svg>",
+rooster:"<svg viewBox='0 0 100 100'><path d='M24 54 Q4 30 14 20 Q24 40 34 44Z' fill='#2E7D32'/><path d='M22 58 Q2 50 8 36 Q20 52 32 50Z' fill='#1565C0'/><ellipse cx='48' cy='60' rx='22' ry='18' fill='#BF360C'/><circle cx='66' cy='34' r='12' fill='#E65100'/><path d='M60 22 Q62 12 66 20 Q68 10 72 20 Q76 14 74 26Z' fill='#D50000'/><polygon points='77,34 88,37 77,40' fill='#FFB300'/><path d='M72 42 Q74 52 68 48Z' fill='#D50000'/><circle cx='68' cy='31' r='2.5' fill='#000'/><path d='M44 78 V92 M54 78 V92' stroke='#FFB300' stroke-width='3'/></svg>",
+feather:"<svg viewBox='0 0 100 100'><path d='M70 10 Q96 40 60 74 Q40 90 30 88 Q30 70 42 50 Q56 26 70 10Z' fill='#EC407A'/><path d='M70 10 Q52 50 26 94' stroke='#880E4F' stroke-width='3' fill='none'/><g stroke='#F8BBD0' stroke-width='2'><path d='M60 30 L72 34 M54 44 L70 48 M48 58 L62 62 M58 30 L48 36 M50 46 L38 52'/></g></svg>"
+};
+const S2={
+pen:"<svg viewBox='0 0 100 100'><g transform='rotate(-40 50 50)'><rect x='42' y='10' width='16' height='62' rx='3' fill='#1E88E5'/><rect x='42' y='10' width='16' height='10' fill='#0D47A1'/><polygon points='42,72 58,72 50,90' fill='#FFE0B2'/><polygon points='47,83 53,83 50,90' fill='#333'/></g></svg>",
+gift:"<svg viewBox='0 0 100 100'><rect x='14' y='40' width='72' height='52' rx='4' fill='#FDD835'/><rect x='10' y='30' width='80' height='16' rx='3' fill='#FBC02D'/><rect x='44' y='30' width='12' height='62' fill='#E53935'/><path d='M50 30 Q30 6 24 22 Q30 32 50 30 Q70 32 76 22 Q70 6 50 30Z' fill='#E53935'/><g fill='#F9A825'><circle cx='26' cy='60' r='3'/><circle cx='70' cy='74' r='3'/><circle cx='30' cy='82' r='3'/><circle cx='72' cy='56' r='3'/></g></svg>",
+farmer:"<svg viewBox='0 0 100 100'><circle cx='46' cy='24' r='12' fill='#D7A86E'/><path d='M34 16 H58 Q58 8 46 8 Q34 8 34 16Z' fill='#ECEFF1'/><path d='M40 30 Q46 33 52 30' stroke='#3E2723' stroke-width='2.5' fill='none'/><rect x='32' y='38' width='28' height='26' rx='6' fill='#64B5F6'/><rect x='32' y='62' width='28' height='30' fill='#2E7D32'/><path d='M32 70 H60 M32 80 H60 M42 62 V92 M52 62 V92' stroke='#81C784' stroke-width='1.5'/><path d='M60 30 L84 12' stroke='#8D6E63' stroke-width='4'/><path d='M80 6 L94 14 L86 22Z' fill='#78909C'/></svg>",
+grandpa:"<svg viewBox='0 0 100 100'><circle cx='50' cy='26' r='14' fill='#FFCC80'/><path d='M38 30 Q50 52 62 30 Q58 40 50 42 Q42 40 38 30Z' fill='#ECEFF1'/><path d='M38 18 Q50 8 62 18' stroke='#ECEFF1' stroke-width='4' fill='none'/><circle cx='45' cy='24' r='1.8' fill='#333'/><circle cx='55' cy='24' r='1.8' fill='#333'/><rect x='34' y='44' width='32' height='30' rx='8' fill='#B0BEC5'/><rect x='34' y='72' width='32' height='20' fill='#fff' stroke='#CFD8DC'/><path d='M72 50 V92' stroke='#6D4C41' stroke-width='3'/></svg>",
+shirtW:"<svg viewBox='0 0 100 100'><path d='M34 12 L14 24 L22 44 L30 40 V90 H70 V40 L78 44 L86 24 L66 12 Q50 24 34 12Z' fill='#FAFAFA' stroke='#90A4AE' stroke-width='2'/><path d='M44 14 L50 26 L56 14' fill='#ECEFF1' stroke='#90A4AE'/><g fill='#90A4AE'><circle cx='50' cy='40' r='2'/><circle cx='50' cy='54' r='2'/><circle cx='50' cy='68' r='2'/></g></svg>",
+shirtR:"<svg viewBox='0 0 100 100'><path d='M34 12 L14 24 L22 44 L30 40 V90 H70 V40 L78 44 L86 24 L66 12 Q50 24 34 12Z' fill='#E53935'/><path d='M44 14 L50 26 L56 14' fill='#fff'/><g fill='#fff'><circle cx='50' cy='40' r='2'/><circle cx='50' cy='54' r='2'/><circle cx='50' cy='68' r='2'/></g></svg>",
+pants:"<svg viewBox='0 0 100 100'><path d='M28 8 H72 L78 94 H56 L50 34 L44 94 H22Z' fill='#263238'/><rect x='28' y='8' width='44' height='8' fill='#37474F'/><path d='M38 16 Q40 26 34 30 M62 16 Q60 26 66 30' stroke='#546E7A' stroke-width='2' fill='none'/></svg>",
+pantsB:"<svg viewBox='0 0 100 100'><path d='M28 8 H72 L78 94 H56 L50 34 L44 94 H22Z' fill='#5C8DC2'/><rect x='28' y='8' width='44' height='8' fill='#3F6FA3'/></svg>",
+coat:"<svg viewBox='0 0 100 100'><path d='M36 8 L14 20 L10 70 L22 70 L24 40 V94 H76 V40 L78 70 L90 70 L86 20 L64 8 L50 30Z' fill='#1E50B4'/><path d='M36 8 L50 30 L44 50 L34 24Z M64 8 L50 30 L56 50 L66 24Z' fill='#163C8C'/><line x1='50' y1='30' x2='50' y2='94' stroke='#0D2A66' stroke-width='2'/><g fill='#90CAF9'><circle cx='54' cy='52' r='2.5'/><circle cx='54' cy='66' r='2.5'/><circle cx='54' cy='80' r='2.5'/></g></svg>",
+clothes:"<svg viewBox='0 0 100 100'><g transform='translate(-6 0) scale(.6)'><path d='M34 12 L14 24 L22 44 L30 40 V90 H70 V40 L78 44 L86 24 L66 12 Q50 24 34 12Z' fill='#EC407A'/></g><g transform='translate(40 4) scale(.6)'><path d='M36 8 L14 20 L10 70 L22 70 L24 40 V94 H76 V40 L78 70 L90 70 L86 20 L64 8 L50 30Z' fill='#1E88E5'/></g><g transform='translate(22 42) scale(.55)'><path d='M28 8 H72 L78 94 H56 L50 34 L44 94 H22Z' fill='#43A047'/></g></svg>",
+table:"<svg viewBox='0 0 100 100'><ellipse cx='50' cy='46' rx='42' ry='14' fill='#8D6E63'/><rect x='40' y='52' width='20' height='36' fill='#6D4C41'/><ellipse cx='50' cy='90' rx='22' ry='5' fill='#5D4037'/><circle cx='36' cy='38' r='7' fill='#E53935'/><ellipse cx='60' cy='40' rx='12' ry='5' fill='#fff' stroke='#BDBDBD'/><circle cx='60' cy='36' r='5' fill='#FFF8E1'/><circle cx='74' cy='42' r='5' fill='#FDD835'/></svg>",
+rice:"<svg viewBox='0 0 100 100'><path d='M24 40 Q26 26 50 24 Q74 26 76 40Z' fill='#FFFDE7' stroke='#E0E0E0'/><g fill='#FFF'><ellipse cx='40' cy='32' rx='3' ry='1.5'/><ellipse cx='52' cy='28' rx='3' ry='1.5'/><ellipse cx='62' cy='34' rx='3' ry='1.5'/><ellipse cx='46' cy='36' rx='3' ry='1.5'/></g><path d='M14 40 H86 Q84 76 50 78 Q16 76 14 40Z' fill='#4FC3F7'/><path d='M20 50 H80' stroke='#0288D1' stroke-width='3'/><ellipse cx='50' cy='82' rx='16' ry='4' fill='#0288D1'/></svg>",
+banana:"<svg viewBox='0 0 100 100'><path d='M18 30 Q20 80 70 84 Q88 84 88 76 Q50 74 34 30Z' fill='#FDD835'/><path d='M18 30 L14 20 L22 22Z' fill='#6D4C41'/><path d='M24 40 Q34 72 70 78' stroke='#F9A825' stroke-width='2' fill='none'/></svg>",
+lion:"<svg viewBox='0 0 100 100'><circle cx='50' cy='46' r='34' fill='#E65100'/><circle cx='50' cy='48' r='22' fill='#FFB74D'/><circle cx='42' cy='42' r='3' fill='#333'/><circle cx='58' cy='42' r='3' fill='#333'/><ellipse cx='50' cy='54' rx='6' ry='4' fill='#5D4037'/><path d='M44 60 Q50 64 56 60' stroke='#5D4037' stroke-width='2' fill='none'/><circle cx='32' cy='26' r='6' fill='#FFB74D'/><circle cx='68' cy='26' r='6' fill='#FFB74D'/></svg>",
+dates:"<svg viewBox='0 0 100 100'><ellipse cx='50' cy='72' rx='40' ry='14' fill='#BCAAA4'/><g fill='#6D2E12'><ellipse cx='32' cy='62' rx='10' ry='6' transform='rotate(-20 32 62)'/><ellipse cx='50' cy='58' rx='10' ry='6'/><ellipse cx='68' cy='62' rx='10' ry='6' transform='rotate(20 68 62)'/><ellipse cx='40' cy='50' rx='10' ry='6' transform='rotate(10 40 50)'/><ellipse cx='60' cy='50' rx='10' ry='6' transform='rotate(-10 60 50)'/><ellipse cx='50' cy='42' rx='10' ry='6'/></g><g fill='#A0522D'><ellipse cx='47' cy='40' rx='3' ry='1.5'/><ellipse cx='37' cy='48' rx='3' ry='1.5'/></g></svg>",
+dove:"<svg viewBox='0 0 100 100'><path d='M24 64 L6 72 L26 72Z' fill='#78909C'/><ellipse cx='48' cy='60' rx='26' ry='18' fill='#90A4AE'/><circle cx='70' cy='38' r='13' fill='#78909C'/><path d='M66 46 Q72 54 78 48' fill='#4DB6AC'/><circle cx='73' cy='35' r='2.5' fill='#E53935'/><polygon points='82,38 92,40 82,43' fill='#424242'/><path d='M32 54 Q46 40 62 60' fill='#607D8B'/><path d='M44 78 V88 M54 78 V88' stroke='#E57373' stroke-width='3'/></svg>",
+giraffe:"<svg viewBox='0 0 100 100'><path d='M58 14 L66 14 L64 60 L54 60Z' fill='#FBC02D'/><ellipse cx='66' cy='14' rx='12' ry='7' fill='#FBC02D'/><path d='M60 6 V2 M66 6 V2' stroke='#6D4C41' stroke-width='2'/><circle cx='70' cy='12' r='1.8' fill='#333'/><ellipse cx='46' cy='62' rx='24' ry='12' fill='#FBC02D'/><g fill='#E65100'><circle cx='38' cy='60' r='4'/><circle cx='50' cy='64' r='4'/><circle cx='60' cy='30' r='3'/><circle cx='61' cy='44' r='3'/></g><g stroke='#FBC02D' stroke-width='5'><line x1='28' y1='70' x2='28' y2='94'/><line x1='38' y1='72' x2='38' y2='94'/><line x1='56' y1='72' x2='56' y2='94'/><line x1='64' y1='70' x2='64' y2='94'/></g></svg>",
+fish:"<svg viewBox='0 0 100 100'><path d='M70 50 L94 30 L94 70Z' fill='#FB8C00'/><ellipse cx='46' cy='50' rx='32' ry='20' fill='#FFA726'/><path d='M38 30 Q46 18 56 32' fill='#FB8C00'/><circle cx='26' cy='46' r='4' fill='#fff'/><circle cx='26' cy='46' r='2' fill='#000'/><path d='M44 40 Q50 50 44 60 M54 40 Q60 50 54 60' stroke='#E65100' stroke-width='2' fill='none'/></svg>",
+deer:"<svg viewBox='0 0 100 100'><path d='M30 22 L24 6 M30 22 L36 8 M26 14 L20 12' stroke='#6D4C41' stroke-width='3' fill='none'/><ellipse cx='30' cy='30' rx='9' ry='11' fill='#A1887F'/><circle cx='28' cy='28' r='1.8' fill='#333'/><path d='M34 34 L44 52' stroke='#A1887F' stroke-width='10'/><ellipse cx='60' cy='56' rx='26' ry='12' fill='#A1887F'/><g fill='#FFF'><circle cx='56' cy='52' r='2'/><circle cx='66' cy='54' r='2'/><circle cx='60' cy='60' r='2'/></g><g stroke='#8D6E63' stroke-width='4'><line x1='40' y1='64' x2='40' y2='92'/><line x1='48' y1='66' x2='48' y2='92'/><line x1='72' y1='66' x2='72' y2='92'/><line x1='80' y1='64' x2='80' y2='92'/></g></svg>",
+dog:"<svg viewBox='0 0 100 100'><ellipse cx='56' cy='70' rx='24' ry='14' fill='#D7A86E'/><circle cx='36' cy='44' r='18' fill='#D7A86E'/><ellipse cx='22' cy='44' rx='7' ry='14' fill='#8D6E63'/><ellipse cx='50' cy='44' rx='7' ry='14' fill='#8D6E63'/><circle cx='31' cy='40' r='2.5' fill='#333'/><circle cx='41' cy='40' r='2.5' fill='#333'/><ellipse cx='36' cy='50' rx='4' ry='3' fill='#333'/><path d='M80 64 Q92 54 88 46' stroke='#D7A86E' stroke-width='5' fill='none'/><path d='M36 56 Q34 64 38 64' fill='#EF5350'/></svg>",
+tiger:"<svg viewBox='0 0 100 100'><ellipse cx='58' cy='66' rx='28' ry='16' fill='#F9A825'/><circle cx='30' cy='46' r='18' fill='#F9A825'/><circle cx='18' cy='32' r='5' fill='#F9A825'/><circle cx='42' cy='32' r='5' fill='#F9A825'/><g fill='#5D4037'><circle cx='50' cy='62' r='3'/><circle cx='62' cy='70' r='3'/><circle cx='72' cy='60' r='3'/><circle cx='58' cy='56' r='2.5'/><circle cx='76' cy='70' r='2.5'/><circle cx='24' cy='38' r='2'/><circle cx='36' cy='38' r='2'/></g><circle cx='25' cy='45' r='2.5' fill='#333'/><circle cx='35' cy='45' r='2.5' fill='#333'/><ellipse cx='30' cy='54' rx='4' ry='3' fill='#333'/></svg>",
+photo:"<svg viewBox='0 0 100 100'><rect x='14' y='22' width='72' height='56' rx='8' fill='#263238'/><rect x='20' y='28' width='60' height='44' fill='#B3E5FC'/><g fill='#FFCC80'><circle cx='36' cy='44' r='6'/><circle cx='50' cy='42' r='6'/><circle cx='64' cy='44' r='6'/></g><g><rect x='30' y='50' width='12' height='18' fill='#1E88E5'/><rect x='44' y='48' width='12' height='20' fill='#8E24AA'/><rect x='58' y='50' width='12' height='18' fill='#43A047'/></g></svg>",
+morning:"<svg viewBox='0 0 100 100'><rect width='100' height='100' rx='16' fill='#FFE0B2'/><rect y='64' width='100' height='36' fill='#81C784'/><circle cx='50' cy='64' r='22' fill='#FFA726'/><g stroke='#FB8C00' stroke-width='4' stroke-linecap='round'><line x1='50' y1='30' x2='50' y2='20'/><line x1='26' y1='42' x2='18' y2='34'/><line x1='74' y1='42' x2='82' y2='34'/></g><rect y='64' width='100' height='4' fill='#66BB6A'/></svg>",
+night:"<svg viewBox='0 0 100 100'><rect width='100' height='100' rx='16' fill='#1A237E'/><circle cx='46' cy='50' r='28' fill='#FFF59D'/><circle cx='60' cy='42' r='26' fill='#1A237E'/><g fill='#fff'><circle cx='78' cy='22' r='2'/><circle cx='20' cy='78' r='2'/><circle cx='82' cy='70' r='1.5'/></g></svg>",
+c_red:"<svg viewBox='0 0 100 100'><circle cx='50' cy='50' r='38' fill='#E53935'/></svg>",
+c_green:"<svg viewBox='0 0 100 100'><circle cx='50' cy='50' r='38' fill='#43A047'/></svg>",
+c_yellow:"<svg viewBox='0 0 100 100'><circle cx='50' cy='50' r='38' fill='#FDD835'/></svg>",
+c_blue:"<svg viewBox='0 0 100 100'><circle cx='50' cy='50' r='38' fill='#1E40AF'/></svg>",
+c_black:"<svg viewBox='0 0 100 100'><circle cx='50' cy='50' r='38' fill='#111'/></svg>",
+c_white:"<svg viewBox='0 0 100 100'><circle cx='50' cy='50' r='38' fill='#fff' stroke='#9E9E9E' stroke-width='3'/></svg>"
+};
+const S=Object.assign({},S0,S1,S2);
+const COLORS=[["أَحْمَر","c_red"],["أَخْضَر","c_green"],["أَصْفَر","c_yellow"],["أَزْرَق","c_blue"],["أَسْوَد","c_black"],["أَبْيَض","c_white"]];
+const DICT=[["ء","أَسَد","lion"],["ب","بَيْت","house"],["ت","تَمْر","dates"],["ث","ثَعْلَب","fox"],["ج","جَوَّال","phone"],["ح","حَمَامَة","dove"],["خ","خِيَار","cucumber"],["د","دِيك","rooster"],["ذ","ذُرَة","corn"],["ر","رُمَّان","pomegranate"],["ز","زَرَافَة","giraffe"],["س","سَمَك","fish"],["ش","شَجَرَة","tree"],["ص","صُوص","chick"],["ض","ضِفْدَع","frog"],["ط","طَيَّارَة","plane"],["ظ","ظَبْي","deer"],["ع","عِنَب","grapes"],["غ","غُرَاب","crow"],["ف","فِيل","elephant"],["ق","قَلَم","pen"],["ك","كَلْب","dog"],["ل","لُعْبَة","toy"],["م","مَوْز","banana"],["ن","نَمِر","tiger"],["ه","هَدِيَّة","gift"],["و","وَرْدَة","rose"],["ي","يَعْسُوب","dragonfly"]];
+
+const LESSONS={
+1:{title:"هَدِيَّة",num:"١",ml:"പാഠം 1",en:"Lesson 1",pic:"gift",extra:"colors",
+ sections:[{type:"story",title:"هَدِيَّة",lines:[["الْحَمْدُ لِلَّهِ.","gift"],["حَامِدٌ مُزَارِعٌ،","farmer"],["يَخْرُجُ صَبَاحًا وَيَرْجِعُ مَسَاءً.","morning"],["يَوْمًا، كَانَ يَرْجِعُ مِنَ الْحَقْلِ...","farmer"],["الْعِيدُ غَدًا، مَتَى نَشْتَرِي الْمَلَابِسَ؟","mother"],["نَشْتَرِي، إِنْ شَاءَ اللهُ.","farmer"],["السَّلَامُ عَلَيْكُمْ.","farmer"],["وَعَلَيْكُمُ السَّلَامُ.","grandpa"],["أُمِّي... هَدِيَّة... هَدِيَّة.","boy"],["يَا بُنَيَّ، مِنْ أَيْنَ؟","mother"],["مِنْ جَدِّنَا.","grandpa"],["الْحَمْدُ لِلَّهِ.","mother"],["فَتَحَ سَالِمٌ الْهَدِيَّةَ،","gift"],["مَلَابِسُ جَمِيلَة!","clothes"],["قَمِيصٌ أَبْيَض، بَنْطَلُونٌ أَسْوَد، مِعْطَفٌ أَزْرَق.","coat"]]}],
+ vocab:[["هَدِيَّة","സമ്മാനം","Gift","gift"],["مُزَارِع","കർഷകൻ","Farmer","farmer"],["جَدّ","ഉപ്പൂപ്പ / അപ്പൂപ്പൻ","Grandfather","grandpa"],["مَلَابِس","വസ്ത്രങ്ങൾ","Clothes","clothes"],["قَمِيص","ഷർട്ട്","Shirt","shirtW"],["بَنْطَلُون","പാന്റ്സ്","Trousers","pants"],["مِعْطَف","കോട്ട്","Coat","coat"],["بَيْت","വീട്","House","house"],["وَرْدَة","റോസാപ്പൂവ്","Rose","rose"]],
+ letters:{title:"ه",targets:["ه"],words:["هَدِيَّة","مَهْد","وَجْه","مِيَاه","اللَّه","ذَهَبَ"],others:["قَمِيص","بَيْت","وَرْدَة","جَدّ","مِعْطَف","بَنْطَلُون","مُزَارِع","مَلَابِس","سَالِم"]},
+ joins:[["قَ","ا","ل"],["قَ","ا","م"],["نُ","و","ر"],["نُ","و","ح"],["رِ","ي","ش"],["رِ","ي","ح"],["هَ","دِ","يَّ","ة"],["بَ","يْ","ت"]],
+ glossary:[["الْحَمْدُ لِلَّهِ","അൽഹംദുലില്ലാഹ് (എല്ലാ സ്തുതിയും അല്ലാഹുവിന്)","Praise be to Allah"],["مُزَارِع","കർഷകൻ","Farmer"],["يَخْرُجُ","പുറത്ത് പോകുന്നു","Goes out"],["صَبَاحًا","രാവിലെ","In the morning"],["يَرْجِعُ","തിരിച്ചു വരുന്നു","Comes back"],["مَسَاءً","വൈകുന്നേരം","In the evening"],["يَوْمًا","ഒരു ദിവസം","One day"],["الْحَقْل","വയൽ","Field"],["الْعِيد","പെരുന്നാൾ","Eid / festival"],["غَدًا","നാളെ","Tomorrow"],["نَشْتَرِي","നമ്മൾ വാങ്ങും","We buy"],["الْمَلَابِس","വസ്ത്രങ്ങൾ","Clothes"],["إِنْ شَاءَ اللهُ","ഇൻ ശാ അല്ലാഹ് (അല്ലാഹു ഉദ്ദേശിച്ചാൽ)","If Allah wills"],["السَّلَامُ عَلَيْكُمْ","അസ്സലാമു അലൈക്കും","Peace be upon you"],["يَا بُنَيَّ","എന്റെ മോനേ","My son"],["مِنْ أَيْنَ؟","എവിടെ നിന്ന്?","From where?"],["جَدُّنَا","നമ്മുടെ ഉപ്പൂപ്പ / അപ്പൂപ്പൻ","Our grandfather"],["فَتَحَ","തുറന്നു","Opened"],["هَدِيَّة","സമ്മാനം","Gift"],["قَمِيص","ഷർട്ട്","Shirt"],["بَنْطَلُون","പാന്റ്സ്","Trousers"],["مِعْطَف","കോട്ട്","Coat"],["أَبْيَض","വെള്ള","White"],["أَسْوَد","കറുപ്പ്","Black"],["أَزْرَق","നീല","Blue"],["أَحْمَر / أَخْضَر / أَصْفَر","ചുവപ്പ് / പച്ച / മഞ്ഞ","Red / Green / Yellow"]],
+ activities:[
+  {h:"نُجِيبُ",items:[{pre:"حَامِدٌ",o:["مُزَارِعٌ","هَدِيَّةٌ","قَمِيصٌ"]},{pre:"يَخْرُجُ صَبَاحًا وَيَرْجِعُ",o:["مَسَاءً","غَدًا","صَبَاحًا"]},{pre:"الْعِيدُ",o:["غَدًا","مَسَاءً","أَزْرَق"]},{pre:"الْهَدِيَّةُ مِنْ ←",o:["جَدِّنَا","الْحَقْلِ","أُمِّي"]},{pre:"فَتَحَ سَالِمٌ",o:["الْهَدِيَّةَ","الْحَقْلَ","الْبَيْتَ"]}]},
+  {h:"نَتَحَدَّثُ",items:[{pre:"السَّلَامُ عَلَيْكُمْ ←",o:["وَعَلَيْكُمُ السَّلَامُ","مِنْ جَدِّنَا","غَدًا"]},{pre:"مَتَى نَشْتَرِي الْمَلَابِسَ؟ ←",o:["نَشْتَرِي، إِنْ شَاءَ اللهُ","مِنْ جَدِّنَا","السَّلَامُ عَلَيْكُمْ"]},{pre:"يَا بُنَيَّ، مِنْ أَيْنَ؟ ←",o:["مِنْ جَدِّنَا","الْعِيدُ غَدًا","مَسَاءً"]}]},
+  {h:"مَلَابِسُ جَمِيلَة!",items:[{pic:"shirtW",o:["قَمِيصٌ أَبْيَض","بَنْطَلُونٌ أَسْوَد","مِعْطَفٌ أَزْرَق"]},{pic:"pants",o:["بَنْطَلُونٌ أَسْوَد","قَمِيصٌ أَبْيَض","مِعْطَفٌ أَزْرَق"]},{pic:"coat",o:["مِعْطَفٌ أَزْرَق","بَنْطَلُونٌ أَسْوَد","قَمِيصٌ أَبْيَض"]}]},
+  {h:"نَقْرَأُ الْأَلْوَانَ",items:[{pic:"c_blue",o:["أَزْرَق","أَسْوَد","أَحْمَر"]},{pic:"c_black",o:["أَسْوَد","أَبْيَض","أَخْضَر"]},{pic:"c_white",o:["أَبْيَض","أَصْفَر","أَزْرَق"]},{pic:"c_green",o:["أَخْضَر","أَحْمَر","أَسْوَد"]},{pic:"c_red",o:["أَحْمَر","أَزْرَق","أَصْفَر"]},{pic:"c_yellow",o:["أَصْفَر","أَبْيَض","أَخْضَر"]}]},
+  {h:"نُلَوِّنُ: مِعْطَف 🔵 — قَمِيص 🔴 — بَنْطَلُون ⚫",items:[{pre:"مِعْطَف ←",o:["أَزْرَق","أَحْمَر","أَسْوَد"]},{pre:"قَمِيص ←",o:["أَحْمَر","أَسْوَد","أَزْرَق"]},{pre:"بَنْطَلُون ←",o:["أَسْوَد","أَزْرَق","أَحْمَر"]}]},
+  {h:"نَقْرَأُ وَنُكْمِلُ: ( ت — ة — ـة )",items:[{pic:"house",pre:"بَيْـ...",o:["ت","ة","ـة"]},{pic:"rose",pre:"وَرْدَ...",o:["ة","ت","ـة"]}]},
+  {h:"نُكْمِلُ: ( ا — و — ي )",items:[{pre:"قَا + ل =",o:["قَال","قَام","نُور"]},{pre:"قَا + م =",o:["قَام","قَال","رِيح"]},{pre:"نُو + ر =",o:["نُور","نُوح","رِيش"]},{pre:"نُو + ح =",o:["نُوح","نُور","قَال"]},{pre:"رِي + ش =",o:["رِيش","رِيح","قَام"]},{pre:"رِي + ح =",o:["رِيح","رِيش","نُور"]}]},
+  {h:"أَيُّ كَلِمَةٍ فِيهَا حَرْفُ (ه)؟",items:[{pre:"١) ←",o:["هَدِيَّة","قَمِيص","بَيْت"]},{pre:"٢) ←",o:["مَهْد","وَرْدَة","جَدّ"]},{pre:"٣) ←",o:["وَجْه","مِعْطَف","بَنْطَلُون"]},{pre:"٤) ←",o:["مِيَاه","مُزَارِع","مَلَابِس"]}]},
+  {h:"نَكْتُبُ: مَاذَا فِي الْهَدِيَّةِ؟",write:true,model:"فِي الْهَدِيَّةِ مَلَابِسُ جَمِيلَة: قَمِيصٌ أَبْيَض، بَنْطَلُونٌ أَسْوَد، مِعْطَفٌ أَزْرَق."}],
+ quiz:[["حَامِدٌ ......",["مُزَارِعٌ","هَدِيَّةٌ","مِعْطَفٌ"]],["الْعِيدُ ......",["غَدًا","مَسَاءً","أَسْوَد"]],["السَّلَامُ عَلَيْكُمْ — ......",["وَعَلَيْكُمُ السَّلَامُ","إِنْ شَاءَ اللهُ","مِنْ أَيْنَ؟"]],["الْهَدِيَّةُ مِنْ ......",["جَدِّنَا","الْحَقْلِ","الْعِيدِ"]],["قَمِيصٌ ......",["أَبْيَض","أَسْوَد","أَزْرَق"]],["مِعْطَفٌ ......",["أَزْرَق","أَبْيَض","أَسْوَد"]],["أَيُّ كَلِمَةٍ فِيهَا (ه)؟",["هَدِيَّة","قَمِيص","بَيْت"]]]},
+2:{title:"مَلَابِسِي",num:"٢",ml:"പാഠം 2 · കവിത",en:"Lesson 2",pic:"clothes",extra:"colors",
+ sections:[{type:"poem",title:"مَلَابِسِي",lines:[["مَلَابِسِي جَدِيدَة"],["أَنْوَاعُهَا عَدِيدَة"],["مَلَابِسِي جَمِيلَة"],["أَلْوَانُهَا حَبِيبَة"],["مَلَابِسِي لَطِيفَة"],["أَشْكَالُهَا أَلِيفَة"],["مَلَابِسِي أَنِيسَة"],["أَهْدَتْ بِهَا زَمِيلَة"]]}],
+ vocab:[["مَلَابِس","വസ്ത്രങ്ങൾ","Clothes","clothes"],["قَمِيص","ഷർട്ട്","Shirt","shirtR"],["بَنْطَلُون","പാന്റ്സ്","Trousers","pantsB"],["مِعْطَف","കോട്ട്","Coat","coat"],["هَدِيَّة","സമ്മാനം","Gift","gift"],["بِنْت","പെൺകുട്ടി","Girl","girl"],["وَلَد","ആൺകുട്ടി","Boy","boy"]],
+ letters:{title:"ل",targets:["ل"],words:["مَلَابِسِي","جَمِيلَة","لَطِيفَة","أَلِيفَة","زَمِيلَة","أَلْوَانُهَا","أَشْكَالُهَا","بَنْطَلُون"],others:["جَدِيدَة","عَدِيدَة","حَبِيبَة","أَنِيسَة","قَمِيص","مِعْطَف","هَدِيَّة","بِنْت"]},
+ joins:[["مَ","لَا","بِ","س"],["جَ","دِ","ي","دَ","ة"],["لَ","طِ","ي","فَ","ة"],["جَ","مِ","ي","لَ","ة"],["قَ","مِ","ي","ص"],["حَ","بِ","ي","بَ","ة"]],
+ glossary:[["مَلَابِسِي","എന്റെ വസ്ത്രങ്ങൾ","My clothes"],["جَدِيدَة","പുതിയത്","New"],["أَنْوَاعُهَا","അവയുടെ തരങ്ങൾ","Their kinds"],["عَدِيدَة","ധാരാളം","Many"],["جَمِيلَة","ഭംഗിയുള്ളത്","Beautiful"],["أَلْوَانُهَا","അവയുടെ നിറങ്ങൾ","Their colours"],["حَبِيبَة","പ്രിയപ്പെട്ടത്","Lovely / dear"],["لَطِيفَة","മൃദുലമായ / നല്ല","Nice / soft"],["أَشْكَالُهَا","അവയുടെ രൂപങ്ങൾ","Their shapes"],["أَلِيفَة","ഇണക്കമുള്ള / ഇഷ്ടപ്പെട്ട","Familiar / pleasant"],["أَنِيسَة","സന്തോഷം നൽകുന്ന","Pleasing"],["أَهْدَتْ","സമ്മാനിച്ചു","Gave as a gift"],["زَمِيلَة","കൂട്ടുകാരി","Classmate (girl)"]],
+ activities:[
+  {h:"نُكْمِلُ النَّشِيدَ",items:[{pre:"مَلَابِسِي جَدِيدَة — أَنْوَاعُهَا",o:["عَدِيدَة","حَبِيبَة","أَلِيفَة"]},{pre:"مَلَابِسِي جَمِيلَة — أَلْوَانُهَا",o:["حَبِيبَة","عَدِيدَة","زَمِيلَة"]},{pre:"مَلَابِسِي لَطِيفَة — أَشْكَالُهَا",o:["أَلِيفَة","عَدِيدَة","جَدِيدَة"]},{pre:"مَلَابِسِي أَنِيسَة — أَهْدَتْ بِهَا",o:["زَمِيلَة","حَبِيبَة","أَلِيفَة"]}]},
+  {h:"مَلَابِسِي ......",items:[{pre:"مَلَابِسِي",o:["جَدِيدَة","عَدِيدَة","زَمِيلَة"]},{pre:"مَلَابِسِي",o:["جَمِيلَة","حَبِيبَة","أَنْوَاعُهَا"]},{pre:"مَلَابِسِي",o:["لَطِيفَة","أَلِيفَة","أَشْكَالُهَا"]},{pre:"مَلَابِسِي",o:["أَنِيسَة","زَمِيلَة","أَلْوَانُهَا"]}]},
+  {h:"نَخْتَارُ الْكَلِمَةَ لِلصُّورَةِ",items:[{pic:"shirtR",o:["قَمِيص","مِعْطَف","بَنْطَلُون"]},{pic:"pantsB",o:["بَنْطَلُون","قَمِيص","هَدِيَّة"]},{pic:"coat",o:["مِعْطَف","بَنْطَلُون","قَمِيص"]},{pic:"gift",o:["هَدِيَّة","مَلَابِس","مِعْطَف"]}]},
+  {h:"مَا لَوْنُهُ؟",items:[{pic:"shirtR",pre:"قَمِيصٌ",o:["أَحْمَر","أَزْرَق","أَسْوَد"]},{pic:"coat",pre:"مِعْطَفٌ",o:["أَزْرَق","أَحْمَر","أَبْيَض"]},{pic:"pants",pre:"بَنْطَلُونٌ",o:["أَسْوَد","أَصْفَر","أَحْمَر"]},{pic:"shirtW",pre:"قَمِيصٌ",o:["أَبْيَض","أَسْوَد","أَخْضَر"]}]},
+  {h:"أَيُّ كَلِمَةٍ فِيهَا حَرْفُ (ل)؟",items:[{pre:"١) ←",o:["جَمِيلَة","جَدِيدَة","حَبِيبَة"]},{pre:"٢) ←",o:["لَطِيفَة","عَدِيدَة","أَنِيسَة"]},{pre:"٣) ←",o:["زَمِيلَة","قَمِيص","مِعْطَف"]}]},
+  {h:"نَكْتُبُ: مَلَابِسِي ......",write:true,model:"مَلَابِسِي جَدِيدَة. مَلَابِسِي جَمِيلَة. قَمِيصِي أَحْمَر."}],
+ quiz:[["مَلَابِسِي جَدِيدَة — أَنْوَاعُهَا ......",["عَدِيدَة","حَبِيبَة","زَمِيلَة"]],["أَلْوَانُهَا ......",["حَبِيبَة","عَدِيدَة","أَلِيفَة"]],["أَشْكَالُهَا ......",["أَلِيفَة","حَبِيبَة","جَدِيدَة"]],["أَهْدَتْ بِهَا ......",["زَمِيلَة","عَدِيدَة","حَبِيبَة"]],["مَا هٰذَا؟ 👕",["قَمِيص","بَنْطَلُون","مِعْطَف"]],["أَيُّ كَلِمَةٍ فِيهَا (ل)؟",["جَمِيلَة","جَدِيدَة","حَبِيبَة"]]]},
+3:{title:"فِي يَوْمِ الْعِيدِ",num:"٣",ml:"പാഠം 3",en:"Lesson 3",pic:"photo",extra:"count",alphabet:true,dict:true,
+ sections:[{type:"story",title:"فِي يَوْمِ الْعِيدِ",lines:[["قَامَ سَالِمٌ مِنَ النَّوْمِ مُبَكِّرًا،","morning"],["لَبِسَ الْمَلَابِسَ الْجَدِيدَةَ،","clothes"],["وَذَهَبَ مَعَ أُسْرَتِهِ إِلَى بَيْتِ خَالِهِ.","house"],["السَّلَامُ عَلَيْكُمْ.","father"],["وَعَلَيْكُمُ السَّلَامُ، مَرْحَبًا... مَرْحَبًا...","farmer"],["كَيْفَ الْحَالُ؟","mother"],["زَيْن، الْحَمْدُ لِلَّهِ.","girl"],["جَلَسُوا حَوْلَ الْمَائِدَةِ،","table"],["أَكَلُوا الرُّزَّ.","rice"],["أَرْسَلَ سَالِمٌ الصُّورَةَ إِلَى صَدِيقِهِ.","photo"],["مَا شَاءَ اللهُ!","boy"]]},
+  {type:"poem",title:"نُنْشِدُ",lines:[["سَلِّمْ خَلِيلِي"],["قَوْلَ الْأَمَانِ"],["عِنْدَ اللِّقَاءِ"],["كُلَّ الْأَوَانِ"],["فَضْلُ الْأَنَامِ"],["فِي كُلِّ آنِ"],["عَيْشٌ بِوُدٍّ"],["طُولَ الزَّمَانِ"],["كَلِّمْ رُوَيْدًا"],["دُونَ الْهَوَانِ"],["وَكُنْ حَبِيبًا"],["لِكُلِّ دَانِ"]]}],
+ vocab:[["عِيد","പെരുന്നാൾ","Eid","gift"],["مَائِدَة","ഭക്ഷണമേശ","Dining table","table"],["رُزّ","ചോറ് / അരി","Rice","rice"],["صُورَة","ഫോട്ടോ","Photo","photo"],["صَدِيق","കൂട്ടുകാരൻ","Friend","boy"],["تُفَّاح","ആപ്പിൾ","Apple","apple"],["مَوْز","വാഴപ്പഴം","Banana","banana"],["عِنَب","മുന്തിരി","Grapes","grapes"],["بَيْت","വീട്","House","house"],["مَلَابِس","വസ്ത്രങ്ങൾ","Clothes","clothes"]],
+ letters:{title:"ص",targets:["ص"],words:["صُورَة","صَدِيق","صُوص","صَبَاح","قَمِيص","صَغِير"],others:["عِيد","مَائِدَة","رُزّ","بَيْت","خَال","تُفَّاح","مَوْز","عِنَب","مَلَابِس"]},
+ joins:[["صُ","و","رَ","ة"],["صَ","دِ","ي","ق"],["خَ","ا","ل"],["تُ","فَّ","ا","ح"],["عِ","ي","د"],["مَ","وْ","ز"]],
+ glossary:[["قَامَ مِنَ النَّوْمِ","ഉറക്കത്തിൽ നിന്ന് എഴുന്നേറ്റു","Woke up"],["مُبَكِّرًا","നേരത്തെ","Early"],["لَبِسَ","ധരിച്ചു","Wore"],["الْجَدِيدَة","പുതിയ","New"],["ذَهَبَ","പോയി","Went"],["أُسْرَتِهِ","അവന്റെ കുടുംബം","His family"],["بَيْتِ خَالِهِ","അവന്റെ അമ്മാവന്റെ (മാമയുടെ) വീട്","His uncle's house"],["مَرْحَبًا","സ്വാഗതം","Welcome"],["كَيْفَ الْحَالُ؟","സുഖമാണോ?","How are you?"],["زَيْن","നല്ലത് / സുഖം","Fine"],["جَلَسُوا","അവർ ഇരുന്നു","They sat"],["حَوْلَ","ചുറ്റും","Around"],["الْمَائِدَة","ഭക്ഷണമേശ","Dining table"],["أَكَلُوا","അവർ കഴിച്ചു","They ate"],["الرُّزّ","ചോറ്","Rice"],["أَرْسَلَ","അയച്ചു","Sent"],["الصُّورَة","ഫോട്ടോ","Photo"],["صَدِيقِهِ","അവന്റെ കൂട്ടുകാരൻ","His friend"],["مَا شَاءَ اللهُ","മാശാ അല്ലാഹ്","What Allah has willed"],["سَلِّمْ","സലാം പറയൂ","Greet"],["خَلِيلِي","എന്റെ കൂട്ടുകാരാ","My friend"],["اللِّقَاء","കണ്ടുമുട്ടൽ","Meeting"],["كُلَّ الْأَوَانِ","എല്ലാ സമയത്തും","Every time"],["عَيْشٌ بِوُدٍّ","സ്നേഹത്തോടെ ജീവിക്കൽ","Living with love"],["كَلِّمْ رُوَيْدًا","സാവധാനം സംസാരിക്കൂ","Speak gently"],["وَكُنْ حَبِيبًا","പ്രിയപ്പെട്ടവനാകൂ","Be loving"],["وَاحِد … عَشَرَة","ഒന്ന് … പത്ത്","One … ten"]],
+ activities:[
+  {h:"نُجِيبُ",items:[{pre:"قَامَ سَالِمٌ مِنَ النَّوْمِ",o:["مُبَكِّرًا","مَسَاءً","غَدًا"]},{pre:"لَبِسَ الْمَلَابِسَ",o:["الْجَدِيدَةَ","الْمَائِدَةَ","الصُّورَةَ"]},{pre:"ذَهَبَ مَعَ أُسْرَتِهِ إِلَى بَيْتِ",o:["خَالِهِ","صَدِيقِهِ","الْحَقْلِ"]},{pre:"جَلَسُوا حَوْلَ",o:["الْمَائِدَةِ","الْبَيْتِ","الشَّجَرَةِ"]},{pre:"أَكَلُوا",o:["الرُّزَّ","الصُّورَةَ","الْمَلَابِسَ"]},{pre:"أَرْسَلَ سَالِمٌ الصُّورَةَ إِلَى",o:["صَدِيقِهِ","خَالِهِ","أُمِّهِ"]}]},
+  {h:"نَتَحَدَّثُ",items:[{pre:"السَّلَامُ عَلَيْكُمْ ←",o:["وَعَلَيْكُمُ السَّلَامُ","مَا شَاءَ اللهُ","كَيْفَ الْحَالُ؟"]},{pre:"كَيْفَ الْحَالُ؟ ←",o:["زَيْن، الْحَمْدُ لِلَّهِ","مَرْحَبًا","السَّلَامُ عَلَيْكُمْ"]},{pic:"photo",pre:"(صُورَةٌ جَمِيلَة) ←",o:["مَا شَاءَ اللهُ!","مِنْ أَيْنَ؟","غَدًا"]}]},
+  {h:"نُكْمِلُ: أَكَلُوا ......",items:[{pic:"apple",pre:"أَكَلُوا",o:["التُّفَّاحَ","الرُّزَّ","الْمَوْزَ"]},{pic:"rice",pre:"أَكَلُوا",o:["الرُّزَّ","الْعِنَبَ","التُّفَّاحَ"]},{pic:"grapes",pre:"أَكَلُوا",o:["الْعِنَبَ","الْمَوْزَ","الرُّزَّ"]},{pic:"banana",pre:"أَكَلُوا",o:["الْمَوْزَ","التُّفَّاحَ","الْعِنَبَ"]}]},
+  {h:"نُكْمِلُ النَّشِيدَ",items:[{pre:"سَلِّمْ خَلِيلِي",o:["قَوْلَ الْأَمَانِ","طُولَ الزَّمَانِ","لِكُلِّ دَانِ"]},{pre:"عِنْدَ اللِّقَاءِ",o:["كُلَّ الْأَوَانِ","دُونَ الْهَوَانِ","فِي كُلِّ آنِ"]},{pre:"فَضْلُ الْأَنَامِ",o:["فِي كُلِّ آنِ","قَوْلَ الْأَمَانِ","لِكُلِّ دَانِ"]},{pre:"عَيْشٌ بِوُدٍّ",o:["طُولَ الزَّمَانِ","كُلَّ الْأَوَانِ","دُونَ الْهَوَانِ"]},{pre:"كَلِّمْ رُوَيْدًا",o:["دُونَ الْهَوَانِ","فِي كُلِّ آنِ","طُولَ الزَّمَانِ"]},{pre:"وَكُنْ حَبِيبًا",o:["لِكُلِّ دَانِ","قَوْلَ الْأَمَانِ","كُلَّ الْأَوَانِ"]}]},
+  {h:"نَقْرَأُ وَنَصِلُ: الْأَعْدَادُ",items:[{pre:"وَاحِد ←",o:["١","٧","٤"]},{pre:"اِثْنَان ←",o:["٢","٥","٩"]},{pre:"ثَلَاثَة ←",o:["٣","٨","٦"]},{pre:"أَرْبَعَة ←",o:["٤","١","١٠"]},{pre:"خَمْسَة ←",o:["٥","٢","٧"]},{pre:"سِتَّة ←",o:["٦","٩","٣"]},{pre:"سَبْعَة ←",o:["٧","١","٨"]},{pre:"ثَمَانِيَة ←",o:["٨","٣","٦"]},{pre:"تِسْعَة ←",o:["٩","٦","٢"]},{pre:"عَشَرَة ←",o:["١٠","١","٤"]}]},
+  {h:"نَقْرَأُ وَنُلَوِّنُ: الْمِظَلَّةُ",items:[{pic:"c_yellow",o:["أَصْفَر","أَخْضَر","أَبْيَض"]},{pic:"c_green",o:["أَخْضَر","أَسْوَد","أَزْرَق"]},{pic:"c_white",o:["أَبْيَض","أَصْفَر","أَحْمَر"]},{pic:"c_black",o:["أَسْوَد","أَزْرَق","أَخْضَر"]},{pic:"c_blue",o:["أَزْرَق","أَحْمَر","أَسْوَد"]},{pic:"c_red",o:["أَحْمَر","أَبْيَض","أَصْفَر"]}]},
+  {h:"الْمُعْجَمُ: نَخْتَارُ الْكَلِمَةَ",items:[{pic:"lion",pre:"( ء )",o:["أَسَد","بَيْت","نَمِر"]},{pic:"dates",pre:"( ت )",o:["تَمْر","ثَعْلَب","سَمَك"]},{pic:"dove",pre:"( ح )",o:["حَمَامَة","غُرَاب","دِيك"]},{pic:"giraffe",pre:"( ز )",o:["زَرَافَة","فِيل","ظَبْي"]},{pic:"fish",pre:"( س )",o:["سَمَك","ضِفْدَع","صُوص"]},{pic:"deer",pre:"( ظ )",o:["ظَبْي","كَلْب","زَرَافَة"]},{pic:"dog",pre:"( ك )",o:["كَلْب","نَمِر","أَسَد"]},{pic:"tiger",pre:"( ن )",o:["نَمِر","كَلْب","فِيل"]}]},
+  {h:"نَكْتُبُ: مَاذَا فَعَلَ سَالِمٌ فِي يَوْمِ الْعِيدِ؟",write:true,model:"قَامَ سَالِمٌ مِنَ النَّوْمِ مُبَكِّرًا، لَبِسَ الْمَلَابِسَ الْجَدِيدَةَ، وَذَهَبَ مَعَ أُسْرَتِهِ إِلَى بَيْتِ خَالِهِ."}],
+ quiz:[["قَامَ سَالِمٌ مِنَ النَّوْمِ ......",["مُبَكِّرًا","مَسَاءً","غَدًا"]],["ذَهَبَ إِلَى بَيْتِ ......",["خَالِهِ","صَدِيقِهِ","الْحَقْلِ"]],["كَيْفَ الْحَالُ؟",["زَيْن، الْحَمْدُ لِلَّهِ","مَرْحَبًا","مِنْ أَيْنَ؟"]],["أَكَلُوا ......",["الرُّزَّ","الصُّورَةَ","الْمَائِدَةَ"]],["أَرْسَلَ سَالِمٌ الصُّورَةَ إِلَى ......",["صَدِيقِهِ","خَالِهِ","الْحَقْلِ"]],["٧ = ......",["سَبْعَة","سِتَّة","تِسْعَة"]],["سَلِّمْ خَلِيلِي ......",["قَوْلَ الْأَمَانِ","طُولَ الزَّمَانِ","لِكُلِّ دَانِ"]]]}
+};
+const NUMS=[["وَاحِد","١"],["اِثْنَان","٢"],["ثَلَاثَة","٣"],["أَرْبَعَة","٤"],["خَمْسَة","٥"],["سِتَّة","٦"],["سَبْعَة","٧"],["ثَمَانِيَة","٨"],["تِسْعَة","٩"],["عَشَرَة","١٠"]];
+
+const ALPHA=[["أ","أَلِف"],["ب","بَاء"],["ت","تَاء"],["ث","ثَاء"],["ج","جِيم"],["ح","حَاء"],["خ","خَاء"],["د","دَال"],["ذ","ذَال"],["ر","رَاء"],["ز","زَاي"],["س","سِين"],["ش","شِين"],["ص","صَاد"],["ض","ضَاد"],["ط","طَاء"],["ظ","ظَاء"],["ع","عَيْن"],["غ","غَيْن"],["ف","فَاء"],["ق","قَاف"],["ك","كَاف"],["ل","لَام"],["م","مِيم"],["ن","نُون"],["ه","هَاء"],["و","وَاو"],["ي","يَاء"]];
+
+/* ================= HELPERS ================= */
+const HAR=/[ً-ْٰ]/g;
+const bare=w=>w.replace(HAR,'');
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+let cur=1;
+const L=()=>LESSONS[cur];
+const allLines=()=>L().sections.flatMap(s=>s.lines.map(x=>x[0]));
+const vocabItems=()=>L().vocab.map((v,i)=>({id:'v'+i,word:v[0],meaning:v[1],en:v[2],svg:S[v[3]],letters:[...bare(v[0])]}));
+const esc=s=>s.replace(/'/g,"\\'");
+
+let state={score:0,lives:3,stars:0,audioEnabled:true,game:0,round:0,rounds:5,queue:[],quizSubmitted:false};
+let audioCtx=null;
+function initAudio(){if(!audioCtx)try{audioCtx=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}
+function playSound(type){if(!state.audioEnabled)return;initAudio();if(!audioCtx)return;const n=audioCtx.currentTime;const tone=(f,t0,d,v=.22,f2)=>{const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.connect(g);g.connect(audioCtx.destination);o.frequency.setValueAtTime(f,n+t0);if(f2)o.frequency.exponentialRampToValueAtTime(f2,n+t0+d*.8);g.gain.setValueAtTime(v,n+t0);g.gain.exponentialRampToValueAtTime(.01,n+t0+d);o.start(n+t0);o.stop(n+t0+d)};
+ if(type==='correct')tone(523,0,.35,.25,784);else if(type==='wrong')tone(220,0,.3,.25,130);else if(type==='win')[523,659,784,1047].forEach((f,i)=>tone(f,i*.12,.22,.2));else tone(400,0,.08,.12)}
+function speakArabic(text,onend){if(!state.audioEnabled){if(onend)onend();return}if('speechSynthesis'in window){window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text.replace(/[—←…!؟?]/g,' '));u.lang='ar-SA';u.rate=.72;const v=window.speechSynthesis.getVoices().find(v=>v.lang.startsWith('ar'));if(v)u.voice=v;if(onend){u.onend=onend;u.onerror=onend}window.speechSynthesis.speak(u)}else if(onend)onend()}
+function toggleAudio(){state.audioEnabled=!state.audioEnabled;btnAudioToggle.innerText=state.audioEnabled?'🔊':'🔇';if(!state.audioEnabled&&'speechSynthesis'in window)window.speechSynthesis.cancel()}
+function toggleFullscreen(){if(!document.fullscreenElement)document.documentElement.requestFullscreen().catch(()=>{});else if(document.exitFullscreen)document.exitFullscreen()}
+function updateStatsUI(){valScore.innerText=state.score;valLives.innerText=state.lives;valStars.innerText=state.stars;progressBar.style.width=Math.min(100,state.score/3)+'%'}
+function confetti(){const c=['#F44336','#FFC107','#4CAF50','#2196F3','#9C27B0','#FF9800'];for(let i=0;i<60;i++){const d=document.createElement('div');d.className='confetti';d.style.left=Math.random()*100+'vw';d.style.background=c[i%c.length];d.style.animationDuration=(1.5+Math.random()*2)+'s';d.style.animationDelay=Math.random()*.5+'s';document.body.appendChild(d);setTimeout(()=>d.remove(),4500)}}
+
+/* ================= NAVIGATION ================= */
+function renderHome(){const l=L();document.title=l.title+' - STD 1 · UNIT 6 · '+l.en;hdrTitle.textContent=l.title;hdrTag.textContent='STD 1 · UNIT 6 · '+l.en;homeBadge.textContent='الدَّرْسُ '+l.num;homeTitle.textContent=l.title;homeSub.textContent='STD 1 · UNIT 6 · '+l.en+' · '+l.ml;homePic.innerHTML=S[l.pic];homeTitle.onclick=()=>speakArabic(l.title)}
+function showScreen(id){playSound('click');if('speechSynthesis'in window)window.speechSynthesis.cancel();storyReading=false;document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));const t=document.getElementById(id);if(t)t.classList.add('active');if(id==='readingScreen')renderReading();if(id==='learnScreen')renderLearnCards();if(id==='activitiesScreen')renderActivities();if(id==='quizScreen')renderQuiz();if(id==='vocabScreen')renderVocabTable();window.scrollTo({top:0})}
+
+/* ================= READING ================= */
+function renderReading(){const c=document.getElementById('storyContainer');c.innerHTML='';let k=0;
+ L().sections.forEach(sec=>{const w=document.createElement('div');w.className='story-title-wrap';w.innerHTML=`<span class="story-title ar">${sec.title}</span>`;c.appendChild(w);
+  if(sec.type==='poem'){const g=document.createElement('div');g.className='poem-grid';sec.lines.forEach(ln=>{const d=document.createElement('div');d.className='poem-line ar';d.dataset.i=k++;d.textContent=ln[0];d.onclick=()=>speakArabic(ln[0]);g.appendChild(d)});c.appendChild(g)}
+  else sec.lines.forEach(ln=>{const d=document.createElement('div');d.className='story-para';d.dataset.i=k++;d.innerHTML='<div class="scene">'+S[ln[1]]+'</div><p class="ar">'+ln[0]+'</p><button class="mini-play">🔊</button>';d.querySelector('button').onclick=()=>speakArabic(ln[0]);c.appendChild(d)})})}
+let storyReading=false;
+function readAllStory(){const els=()=>document.querySelectorAll('#storyContainer [data-i]');if(storyReading){window.speechSynthesis.cancel();storyReading=false;els().forEach(e=>e.classList.remove('reading'));return}storyReading=true;let i=0;const lines=allLines();
+ function n(){els().forEach(e=>e.classList.remove('reading'));if(i>=lines.length||!storyReading){storyReading=false;return}const el=els()[i];if(el){el.classList.add('reading');el.scrollIntoView({behavior:'smooth',block:'center'})}speakArabic(lines[i],()=>{i++;setTimeout(n,300)})}n()}
+
+/* ================= LEARN ================= */
+function markT(w,ts){let r=w;ts.forEach(t=>{r=r.replace(new RegExp('('+t+'[\\u064B-\\u0652]*)','g'),'<b>$1</b>')});return r}
+function renderLearnCards(){const g=document.getElementById('learnCardsGrid');g.innerHTML='';vocabItems().forEach(item=>{const c=document.createElement('div');c.className='word-card';c.onclick=()=>{c.classList.add('playing');speakArabic(item.word);setTimeout(()=>c.classList.remove('playing'),900)};c.innerHTML='<div class="card-svg-container">'+item.svg+'</div><div class="word-arabic ar">'+item.word+'</div><div class="word-meaning ml">'+item.meaning+'</div><button class="replay-btn">🔊 Listen</button>';g.appendChild(c)});
+ const lt=L().letters;let h=`<div class="activity-block"><div class="activity-heading ar">🔤 نَقْرَأُ: حَرْفُ ( ${lt.title} )</div><div class="big-letters">${lt.targets.map(t=>`<span class="big-letter ar" onclick="speakArabic('${(ALPHA.find(a=>a[0]===t)||[t,t])[1]}')">${t}</span>`).join('')}</div><div class="letters-strip">${lt.words.map(w=>`<span class="letter-chip ar" onclick="speakArabic('${w}')">${markT(w,lt.targets)}</span>`).join('')}</div></div>`;
+ if(L().alphabet)h+=`<div class="activity-block" style="background:#E3F2FD;border-color:#90CAF9"><div class="activity-heading ar" style="color:#1565C0">🚂 نَقْرَأُ الْحُرُوفَ</div><div class="train">${ALPHA.map((a,i)=>`<span class="wagon ar" style="background:${['#EF5350','#7E57C2','#FFA726','#42A5F5'][i%4]}" onclick="speakArabic('${a[1]}')">${a[0]}</span>`).join('')}<span class="wagon" style="background:#1565C0">🚂</span></div></div>`;
+ if(L().dict)h+=`<div class="activity-block" style="background:#FCE4EC;border-color:#F48FB1"><div class="activity-heading ar" style="color:#AD1457">📖 الْمُعْجَمُ</div><div class="dict-grid">${DICT.map(d=>`<div class="dict-card" onclick="speakArabic('${d[1]}')"><span class="dict-l ar">${d[0]}</span><div class="dict-s">${S[d[2]]}</div><span class="ar dict-w">${d[1]}</span></div>`).join('')}</div></div>`;
+ document.getElementById('letterFocus').innerHTML=h}
+
+/* ================= ACTIVITIES ================= */
+function renderActivities(){const c=document.getElementById('activitiesContainer');c.innerHTML='';L().activities.forEach((a,ai)=>{const b=document.createElement('div');b.className='activity-block';let h=`<div class="activity-heading ar">${ai+1}) ${a.h} <button class="say-btn" onclick="speakArabic('${esc(a.h)}')">🔊</button></div>`;
+ if(a.write){h+=`<textarea class="fillbox" placeholder="اُكْتُبْ هُنَا..."></textarea><div class="model-answer-wrap"><button class="model-answer-btn" onclick="this.nextElementSibling.classList.toggle('show')">💡 Model Answer</button><div class="model-answer"><div class="ar"><b>نَمُوذَجُ الْإِجَابَةِ:</b><br>${a.model}</div><div class="ml">ഇത് ഒരു മാതൃകാ ഉത്തരമാണ്.</div></div></div>`;b.innerHTML=h;c.appendChild(b);return}
+ const pics=a.items.every(i=>i.pic||i.count);h+=pics?'<div class="pic-items">':'';
+ a.items.forEach(it=>{const sel=`<select class="fillbox act${ai}" data-ans="${it.o[0]}" onchange="speakArabic(this.value)"><option value="">---</option>${shuffle(it.o).map(o=>`<option>${o}</option>`).join('')}</select>`;
+  if(pics)h+=`<div class="pic-item">${it.count?`<div class="count-box">${Array(it.count[1]).fill(S[it.count[0]]).map(s=>`<span>${s}</span>`).join('')}</div>`:`<div class="pic-svg">${S[it.pic]}</div>`}${it.pre?`<div class="ar" style="font-size:1.3rem">${it.pre}</div>`:''}${sel}</div>`;
+  else h+=`<div class="activity-line ar">${it.pre} ${sel} ${it.post||''}</div>`});
+ h+=pics?'</div>':'';
+ h+=`<button class="check-btn" onclick="checkAct(${ai})">✅ Check Answers</button><div class="result-msg" id="act${ai}res"></div><div class="model-answer-wrap"><button class="model-answer-btn" onclick="this.nextElementSibling.classList.toggle('show')">💡 Model Answer</button><div class="model-answer"><div class="ar"><b>الْإِجَابَاتُ:</b> ${a.items.map(i=>i.o[0]).join(' — ')}</div></div></div>`;
+ b.innerHTML=h;c.appendChild(b)})}
+const doneActs={};
+function checkAct(ai){const els=document.querySelectorAll('.act'+ai);let ok=0;els.forEach(e=>{if(e.value===e.dataset.ans){e.style.borderColor='#4CAF50';e.style.background='#E8F5E9';ok++}else{e.style.borderColor='#F44336';e.style.background='#FFEBEE'}});const r=document.getElementById('act'+ai+'res');const all=ok===els.length;r.innerText=`Score: ${ok}/${els.length} ${all?'🎉 Excellent!':'— Try again!'}`;r.style.color=all?'#2E7D32':'#C62828';
+ if(all){playSound('correct');if(!doneActs[ai]){doneActs[ai]=1;state.score+=20;state.stars++;updateStatsUI()}speakArabic('أَحْسَنْتَ')}else playSound('wrong')}
+
+/* ================= VOCAB ================= */
+function renderVocabTable(){const l=L();let h=`<tr class="vocab-group"><td colspan="3" class="ar">${l.num}. ${l.title}</td></tr>`;l.glossary.forEach(v=>h+=`<tr><td class="ar" onclick="speakArabic('${v[0]}')">🔊 ${v[0]}</td><td class="ml">${v[1]}</td><td>${v[2]}</td></tr>`);vocabTableBody.innerHTML=h}
+
+/* ================= GAMES ================= */
+const GAME_INFO={1:"🎮 مَا هٰذَا؟ اِخْتَرِ الْكَلِمَةَ!",2:"🔗 طَابِقْ بَيْنَ الصُّورَةِ وَالْكَلِمَةِ!",3:"🔍 جِدِ الْحَرْفَ النَّاقِصَ!",4:"🧩 رَتِّبِ الْحُرُوفَ!",5:"📜 رَتِّبِ الْجُمَلَ: اُنْقُرْ بِالتَّرْتِيبِ!",6:"🔤 بِأَيِّ حَرْفٍ تَبْدَأُ الْكَلِمَةُ؟",7:"🔗 نَصِلُ الْحُرُوفَ: اِخْتَرِ الْكَلِمَةَ!",8:"🎯 أَيْنَ الْحَرْفُ؟ اِخْتَرِ الْكَلِمَةَ!",9:"🔢 كَمْ؟ نَعُدُّ مَعًا!",10:"🎨 مَا هٰذَا اللَّوْنُ؟"};
+function seqSource(){const st=L().sections.find(s=>s.type==='story'&&s.lines.length>=4);if(st)return st.lines.map(x=>x[0]);return L().sections.reduce((a,s)=>s.lines.length>a.length?s.lines.map(x=>x[0]):a,[])}
+function launchGame(n){state.game=n;state.round=0;state.lives=3;updateStatsUI();const v=vocabItems();
+ if(n<=4||n===6){state.queue=shuffle(v);state.rounds=n===2?Math.min(2,Math.floor(v.length/3)):Math.min(5,v.length)}
+ else if(n===5){state.rounds=Math.min(3,Math.max(1,seqSource().length-2))}
+ else if(n===7){state.queue=shuffle(L().joins);state.rounds=Math.min(5,L().joins.length)}
+ else if(n===9&&L().extra==='colors'){state.queue=shuffle(COLORS);state.rounds=6}
+ else if(n===9){state.queue=shuffle([1,2,3,4,5,6,7,8,9,10]);state.rounds=6}
+ else state.rounds=5;
+ showScreen('gameScreen');const gi=GAME_INFO[n===9&&L().extra==='colors'?10:n];gameInstruction.textContent=gi;gameInstruction.onclick=()=>speakArabic(gi.replace(/[^؀-ۿ ]/g,''));renderRound()}
+function replayGame(){rewardModal.classList.remove('active');launchGame(state.game)}
+function renderRound(){roundPill.textContent=`Round ${state.round+1} / ${state.rounds}`;const fn={1:g1,2:g2,3:g3,4:g4,5:g5,6:g6,7:g7,8:g8,9:g9}[state.game];gameArea.innerHTML='';fn(gameArea)}
+function nextQuestion(){state.round++;if(state.round>=state.rounds){state.stars++;updateStatsUI();showRewardModal()}else renderRound()}
+function handleAnswer(correct,el){if(correct){state.score+=10;playSound('correct');if(el)el.classList.add('correct');updateStatsUI();setTimeout(nextQuestion,1000);return true}
+ playSound('wrong');if(el){el.classList.add('wrong');setTimeout(()=>el.classList.remove('wrong'),600)}loseLife();return false}
+function loseLife(){state.lives--;updateStatsUI();if(state.lives<=0)setTimeout(()=>overModal.classList.add('active'),400)}
+function closeOver(restart){overModal.classList.remove('active');state.lives=3;updateStatsUI();if(restart)launchGame(state.game);else showScreen('homeScreen')}
+function lockAll(a){a.querySelectorAll('button').forEach(b=>b.disabled=true)}
+const LETTERS='ابتثجحخدذرزسشصضطظعغفقكلمنهوي'.split('');
+function optButtons(a,opts,isRight,onRight){const g=a.querySelector('.options-grid');opts.forEach(o=>{const b=document.createElement('button');b.className='option-btn ar';b.innerText=o;b.onclick=()=>{speakArabic(o);if(handleAnswer(isRight(o),b)){lockAll(a);if(onRight)onRight()}};g.appendChild(b)})}
+
+function g1(a){const v=vocabItems(),item=state.queue[state.round];a.innerHTML=`<div class="g1-image-box">${item.svg}</div><div class="options-grid"></div>`;
+ optButtons(a,shuffle([item.word,...shuffle(v.filter(x=>x.word!==item.word)).slice(0,2).map(x=>x.word)]),o=>o===item.word)}
+let g2Sel={p:null,w:null},g2M=0,g2N=0;
+function g2(a){const items=state.queue.slice(state.round*3,state.round*3+3);g2N=items.length;g2M=0;g2Sel={p:null,w:null};
+ a.innerHTML='<div class="match-container"><div class="match-column" id="g2P"></div><div class="match-column" id="g2W"></div></div>';
+ items.forEach(it=>{const d=document.createElement('div');d.className='match-item';d.dataset.id=it.id;d.innerHTML='<div class="svg-thumb">'+it.svg+'</div>';d.onclick=()=>{a.querySelectorAll('#g2P .match-item').forEach(x=>x.classList.remove('selected'));d.classList.add('selected');g2Sel.p=it.id;g2check(a)};g2P.appendChild(d)});
+ shuffle(items).forEach(it=>{const d=document.createElement('div');d.className='match-item';d.dataset.id=it.id;d.innerHTML='<div class="text-thumb ar">'+it.word+'</div>';d.onclick=()=>{a.querySelectorAll('#g2W .match-item').forEach(x=>x.classList.remove('selected'));d.classList.add('selected');g2Sel.w=it.id;speakArabic(it.word);g2check(a)};g2W.appendChild(d)})}
+function g2check(a){if(!g2Sel.p||!g2Sel.w)return;if(g2Sel.p===g2Sel.w){playSound('correct');state.score+=10;g2M++;a.querySelectorAll(`[data-id="${g2Sel.p}"]`).forEach(x=>{x.classList.remove('selected');x.classList.add('matched')});updateStatsUI();if(g2M>=g2N)setTimeout(nextQuestion,700)}
+ else{playSound('wrong');const s=a.querySelectorAll('.match-item.selected');s.forEach(x=>x.classList.add('wrong'));setTimeout(()=>s.forEach(x=>x.classList.remove('selected','wrong')),500);loseLife()}g2Sel={p:null,w:null}}
+function g3(a){const item=state.queue[state.round],Ls=item.letters;const idx=Math.floor(Math.random()*Ls.length);const miss=Ls[idx];
+ a.innerHTML=`<div class="g1-image-box">${item.svg}</div><div class="missing-word-display ar">${Ls.map((x,i)=>i===idx?'<span style="color:#E65100">؟</span>':x).join(' ')}</div><div class="letters-options"></div>`;speakArabic(item.word);
+ const g=a.querySelector('.letters-options');shuffle([miss,...shuffle(LETTERS.filter(x=>x!==miss)).slice(0,2)]).forEach(x=>{const b=document.createElement('button');b.className='letter-btn ar';b.innerText=x;b.onclick=()=>{if(handleAnswer(x===miss,b)){lockAll(a);a.querySelector('.missing-word-display').innerHTML=item.word;speakArabic(item.word)}};g.appendChild(b)})}
+function g4(a){const item=state.queue[state.round];let picked=[];
+ a.innerHTML=`<div class="target-pic">${item.svg}</div><div class="drop-slots"></div><div class="scrambled-letters"></div><button class="undo-btn">↩️ Undo</button>`;speakArabic(item.word);
+ const s=a.querySelector('.drop-slots'),t=a.querySelector('.scrambled-letters');item.letters.forEach((_,i)=>s.innerHTML+=`<div class="letter-slot"><small>${'١٢٣٤٥٦٧'[i]}</small></div>`);
+ const btns=[];shuffle(item.letters.map(l=>l)).forEach(l=>{const b=document.createElement('button');b.className='tile-btn ar';b.innerText=l;b.onclick=()=>{b.disabled=true;picked.push({l,b});const sl=s.children[picked.length-1];sl.innerText=l;sl.classList.add('filled');
+  if(picked.length===item.letters.length){if(handleAnswer(picked.map(p=>p.l).join('')===item.letters.join(''),null)){speakArabic(item.word);s.innerHTML=`<div class="missing-word-display ar" style="margin:0">${item.word} ✅</div>`}else setTimeout(reset,500)}};t.appendChild(b);btns.push(b)});
+ function reset(){picked=[];btns.forEach(b=>b.disabled=false);[...s.children].forEach((x,i)=>{x.innerHTML=`<small>${'١٢٣٤٥٦٧'[i]}</small>`;x.classList.remove('filled')})}
+ a.querySelector('.undo-btn').onclick=()=>{const p=picked.pop();if(!p)return;p.b.disabled=false;const sl=s.children[picked.length];sl.innerHTML=`<small>${'١٢٣٤٥٦٧'[picked.length]}</small>`;sl.classList.remove('filled')}}
+function g5(a){const lines=seqSource();const n=Math.min(3,lines.length);const start=Math.floor(Math.random()*(lines.length-n+1));const seg=lines.slice(start,start+n);let next=0;
+ a.innerHTML='<div class="seq-list"></div>';const list=a.querySelector('.seq-list');
+ shuffle(seg.map((t,i)=>({t,i}))).forEach(o=>{const d=document.createElement('div');d.className='seq-item ar';d.innerHTML=`<span class="num">?</span><span>${o.t}</span>`;d.onclick=()=>{if(o.i===next){d.classList.add('correct','done');d.querySelector('.num').textContent=next+1;speakArabic(o.t);playSound('correct');next++;state.score+=5;updateStatsUI();if(next===seg.length)setTimeout(nextQuestion,1400)}else{playSound('wrong');d.classList.add('wrong');setTimeout(()=>d.classList.remove('wrong'),500);loseLife()}};list.appendChild(d)})}
+function g6(a){const item=state.queue[state.round];const first=item.letters[0];a.innerHTML=`<div class="g1-image-box">${item.svg}</div><div class="missing-word-display ar">؟ ${item.letters.slice(1).join(' ')}</div><div class="letters-options"></div>`;speakArabic(item.word);
+ const norm=x=>x.replace(/[أإآ]/,'ا');const g=a.querySelector('.letters-options');shuffle([first,...shuffle(LETTERS.filter(x=>x!==norm(first))).slice(0,2)]).forEach(x=>{const b=document.createElement('button');b.className='letter-btn ar';b.innerText=x;b.onclick=()=>{if(handleAnswer(x===first,b)){lockAll(a);a.querySelector('.missing-word-display').innerHTML=item.word;speakArabic(item.word)}};g.appendChild(b)})}
+function g7(a){const parts=state.queue[state.round];const word=parts.join('');const pool=[...new Set([...L().joins.map(j=>j.join('')),...L().vocab.map(v=>v[0])])].filter(x=>bare(x)!==bare(word));
+ a.innerHTML=`<div class="join-parts">${parts.map(p=>`<div class="join-part ar">${p}</div>`).join('<span class="join-plus">+</span>')}</div><div class="options-grid"></div>`;
+ optButtons(a,shuffle([word,...shuffle(pool).slice(0,2)]),o=>bare(o)===bare(word))}
+function g8(a){const lt=L().letters;const target=lt.targets[Math.floor(Math.random()*lt.targets.length)];const has=w=>bare(w).includes(target);
+ const ans=shuffle(lt.words.filter(has))[0];const bad=shuffle(lt.others.filter(w=>!has(w))).slice(0,2);
+ a.innerHTML=`<div class="missing-word-display ar" style="font-size:3.2rem">${target}</div><div class="options-grid"></div>`;
+ optButtons(a,shuffle([ans,...bad]),o=>o===ans)}
+
+function g9(a){if(L().extra==='colors'){const c=state.queue[state.round];a.innerHTML=`<div class="g1-image-box">${S[c[1]]}</div><div class="options-grid"></div>`;optButtons(a,shuffle([c[0],...shuffle(COLORS.filter(x=>x!==c)).slice(0,2).map(x=>x[0])]),o=>o===c[0]);return}
+ const n=state.queue[state.round];const fr=shuffle(['apple','pomegranate','cucumber','corn','pineapple','grapes'])[0];
+ a.innerHTML=`<div class="count-box big">${Array(n).fill(S[fr]).map((s,i)=>`<span onclick="this.classList.add('tapped');speakArabic('${NUMS[i][0]}')">${s}</span>`).join('')}</div><div class="ml" style="color:#607D8B;margin-bottom:12px">ഓരോന്നിലും തൊട്ട് എണ്ണാം 👆</div><div class="options-grid"></div>`;
+ const opts=shuffle([n,...shuffle([1,2,3,4,5,6,7,8,9,10].filter(x=>x!==n)).slice(0,2)]);
+ optButtons(a,opts.map(x=>NUMS[x-1][0]+' '+NUMS[x-1][1]),o=>o===NUMS[n-1][0]+' '+NUMS[n-1][1])}
+
+/* ================= QUIZ ================= */
+function renderQuiz(){state.quizSubmitted=false;quizScoreBox.style.display='none';const c=document.getElementById('quizContainer');c.innerHTML='';
+ L().quiz.forEach((item,qi)=>{const q=document.createElement('div');q.className='quiz-q';q.innerHTML=`<div class="qtext ar">${qi+1}. ${item[0]} 🔊</div><div class="quiz-opts"></div>`;q.querySelector('.qtext').onclick=()=>speakArabic(item[0]);c.appendChild(q);
+  shuffle(item[1].map((t,i)=>({t,i}))).forEach(o=>{const b=document.createElement('div');b.className='quiz-opt ar';b.innerText=o.t;b.dataset.correct=o.i===0?'1':'0';b.onclick=()=>{speakArabic(o.t);if(state.quizSubmitted)return;q.querySelectorAll('.quiz-opt').forEach(x=>x.classList.remove('picked'));b.classList.add('picked')};q.querySelector('.quiz-opts').appendChild(b)})})}
+function submitQuiz(){if(state.quizSubmitted)return;state.quizSubmitted=true;let score=0;const qs=document.querySelectorAll('#quizContainer .quiz-q');
+ qs.forEach(q=>{const pick=q.querySelector('.picked');if(pick&&pick.dataset.correct==='1')score++;q.querySelectorAll('.quiz-opt').forEach(o=>{if(o.dataset.correct==='1')o.classList.add('correct-ans');else if(o.classList.contains('picked'))o.classList.add('wrong-ans')})});
+ state.score+=score*10;state.stars++;updateStatsUI();const pct=Math.round(score/qs.length*100);quizScoreBox.style.display='block';
+ quizScoreBox.innerText=`🏆 Score: ${score} / ${qs.length} (${pct}%) ${pct>=80?'— Excellent! 🎉':pct>=50?'— Good job! 👍':'— Keep practicing! 💪'}`;
+ if(pct>=80){confetti();playSound('win')}window.scrollTo({top:0,behavior:'smooth'})}
+
+function showRewardModal(){rewardIcon.textContent=['🏅','🥇','🌟','🎖️','🚂'][Math.floor(Math.random()*5)];rewardModal.classList.add('active');confetti();playSound('win');speakArabic('أَحْسَنْتَ! مُمْتَازٌ')}
+function closeRewardModal(){rewardModal.classList.remove('active');showScreen('gamesMenuScreen')}
+window.onload=()=>{renderHome();if(L().extra){btnG9.style.display='';btnG9.textContent=L().extra==='colors'?'9. 🎨 Colors':'9. 🔢 Count with me'}updateStatsUI();if('speechSynthesis'in window)window.speechSynthesis.getVoices()};
+</script></body></html>
